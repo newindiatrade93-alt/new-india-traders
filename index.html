@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New India Traders - Online Stainless Steel Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: #eaeded; color: #0f1111; }
+
+        /* Amazon Style Top Navbar */
+        .navbar { background: #131921; color: #fff; padding: 10px 4%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; position: sticky; top: 0; z-index: 1000; }
+        .logo-area { display: flex; flex-direction: column; }
+        .logo-area h1 { color: #ff3d3d; font-size: 1.5rem; letter-spacing: 0.5px; text-shadow: 1px 1px 0 #fff; }
+        .logo-area span { font-size: 11px; color: #ccc; }
+
+        /* Smart Search */
+        .smart-search { flex: 1; min-width: 240px; max-width: 700px; position: relative; font-family: Arial, sans-serif; }
+        .search-bar { display: flex; width: 100%; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .search-bar input { flex: 1; padding: 10px 12px; border: none; outline: none; font-size: 14px; }
+        .search-bar button { background: #febd69; border: none; padding: 0 20px; cursor: pointer; font-size: 18px; color: #111; }
+        .search-bar button:hover { background: #f3a847; }
+        .search-result-box { position: absolute; top: calc(100% + 8px); left: 0; z-index: 1001; width: 100%; max-height: 70vh; overflow-y: auto; background: #fff; color: #222; border: 1px solid #ddd; border-radius: 6px; padding: 15px; text-align: left; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+        .search-result-heading { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 8px; margin-bottom: 10px; }
+        .search-result-heading strong { color: #232f3e; }
+        .search-result-close { background: none; border: none; font-size: 16px; cursor: pointer; color: #888; }
+        .search-result-content { font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
+        .search-product-result { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed #eee; }
+        .search-product-result strong { color: #007185; }
+
+        .nav-actions { display: flex; align-items: center; gap: 15px; }
+        .nav-item { color: #fff; text-decoration: none; font-size: 13px; cursor: pointer; display: flex; flex-direction: column; }
+        .nav-item b { font-size: 14px; color: #ffeb3b; }
+        .cart-btn { background: #232f3e; border: 1px solid #555; padding: 8px 14px; border-radius: 5px; color: #fff; cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: bold; }
+        .cart-count { background: #f08804; color: #111; padding: 2px 7px; border-radius: 50%; font-size: 13px; }
+
+        /* Sub Navbar (Categories) */
+        .sub-nav { background: #232f3e; color: #fff; padding: 8px 4%; display: flex; gap: 10px; overflow-x: auto; align-items: center; }
+        .cat-btn { background: transparent; color: #fff; border: 1px solid transparent; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 13px; white-space: nowrap; }
+        .cat-btn:hover, .cat-btn.active { border-color: #fff; background: #37475a; font-weight: bold; }
+
+        /* Hero Banner matching Visiting Card */
+        .hero-banner { background: linear-gradient(135deg, #1a237e 0%, #0d1b2a 100%); color: #fff; padding: 25px 4%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; border-bottom: 4px solid #d32f2f; }
+        .hero-text h2 { color: #ffeb3b; font-size: 1.6rem; margin-bottom: 5px; }
+        .hero-text p { font-size: 14px; color: #e0e0e0; }
+        .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+        .h-btn { padding: 10px 16px; border-radius: 20px; border: none; font-weight: bold; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+        .btn-call-ai { background: #ff5722; color: #fff; }
+        .btn-direct { background: #d32f2f; color: #fff; }
+        .btn-chat { background: #25D366; color: #fff; }
+
+        /* Product Grid (Amazon Cards) */
+        .main-container { max-width: 1250px; margin: 20px auto; padding: 0 4%; }
+        .section-title { font-size: 1.3rem; margin-bottom: 15px; color: #111; display: flex; justify-content: space-between; align-items: center; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+        .p-card { background: #fff; border-radius: 6px; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 4px rgba(0,0,0,0.12); transition: transform 0.2s; }
+        .p-card:hover { transform: translateY(-3px); box-shadow: 0 4px 12px rgba(0,0,0,0.18); }
+        .p-img { height: 150px; background: #f8f9fa; border-radius: 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 4px; border: 1px solid #eee; position: relative; overflow: hidden; }
+        .p-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .p-img img[src^="images/visiting-card-"] { object-fit: contain; }
+        .p-img i { font-size: 50px; color: #546e7a; }
+        .image-credit { display: block; min-height: 18px; margin-bottom: 8px; text-align: right; font-size: 9px; color: #666; }
+        .image-credit a { color: #555; }
+        .grade-tag { position: absolute; top: 8px; left: 8px; background: #1a237e; color: #ffeb3b; font-size: 11px; font-weight: bold; padding: 3px 8px; border-radius: 3px; }
+        .stock-tag { font-size: 12px; color: #007600; font-weight: bold; margin: 4px 0; }
+        .p-title { font-size: 15px; font-weight: bold; color: #0f1111; margin-bottom: 5px; }
+        .p-desc { font-size: 12px; color: #565959; margin-bottom: 10px; line-height: 1.4; }
+        .add-cart-btn { width: 100%; background: #ffd814; border: 1px solid #fcd200; padding: 9px; border-radius: 20px; font-weight: bold; cursor: pointer; font-size: 13px; color: #0f1111; }
+        .add-cart-btn:hover { background: #f7ca00; }
+
+        /* Cart Drawer / Modal */
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.75); display: none; justify-content: center; align-items: center; z-index: 9999; padding: 15px; }
+        .cart-modal-box { background: #fff; width: 100%; max-width: 500px; border-radius: 8px; padding: 20px; max-height: 90vh; overflow-y: auto; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ddd; padding: 10px 0; gap: 10px; }
+        .qty-controls button { padding: 2px 8px; font-weight: bold; cursor: pointer; }
+        .checkout-form input, .checkout-form textarea { width: 100%; padding: 9px; margin: 6px 0 12px; border: 1px solid #ccc; border-radius: 4px; }
+        .checkout-form input[type="radio"] { width: auto; margin: 0 8px 0 0; }
+        .payment-options { border: 1px solid #ddd; border-radius: 5px; padding: 10px; margin: 8px 0 12px; }
+        .payment-options legend { font-weight: bold; padding: 0 4px; }
+        .payment-option { display: block; padding: 6px 0; }
+        .upi-payment-card { text-align: center; margin: 12px auto; padding: 16px; border: 1px solid #ddd; max-width: 320px; border-radius: 12px; font-family: Arial, sans-serif; background: #fff; color: #0f1111; }
+        .upi-payment-card h4 { margin: 0 0 10px; color: #5f259f; }
+        .upi-payment-card img { width: min(240px, 100%); height: auto; border-radius: 8px; }
+        .upi-payment-card .upi-merchant { font-weight: bold; margin: 8px 0 5px; }
+        .upi-payment-card .upi-apps { font-size: 13px; color: #555; margin: 0; }
+        .upi-payment-card .upi-caution { font-size: 12px; color: #7a4b00; margin: 8px 0 0; }
+        .upi-payment-panel { margin: 8px 0 12px; }
+        .upi-payment-panel .upi-payment-card { margin: 0 auto; }
+        .payment-notice { color: #7a4b00; background: #fff4d6; padding: 9px; border-radius: 4px; font-size: 12px; margin: 8px 0 12px; }
+        .wa-order-btn { width: 100%; background: #25D366; color: #fff; border: none; padding: 12px; border-radius: 25px; font-size: 15px; font-weight: bold; cursor: pointer; }
+        .confirm-details { white-space: pre-wrap; background: #f7f7f7; border-radius: 5px; padding: 12px; margin: 12px 0; font: 14px/1.5 Arial, sans-serif; }
+        .confirm-close-btn { width: 100%; margin-top: 10px; padding: 10px; border: 1px solid #bbb; border-radius: 20px; background: #fff; cursor: pointer; }
+
+        /* Voice & Chat Modals */
+        .voice-box { position: relative; background: #101623; color: #fff; padding: 30px 24px 24px; border-radius: 26px; width: 100%; max-width: 420px; min-height: 430px; max-height: calc(100vh - 30px); overflow-y: auto; display: flex; flex-direction: column; align-items: center; text-align: center; box-shadow: 0 24px 70px rgba(0,0,0,0.35); }
+        .voice-box h3 { font-size: 18px; }
+        .voice-orb { width: 170px; height: 170px; flex: 0 0 auto; margin: 34px auto 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 58px; background: radial-gradient(circle at 35% 30%, #8bd1ff 0, #4a9fff 32%, #2364e8 70%, #1639a8 100%); box-shadow: 0 0 45px rgba(59,130,246,0.38), inset 0 2px 18px rgba(255,255,255,0.4); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .voice-orb.is-listening { animation: voice-listening 1.8s ease-in-out infinite; }
+        .voice-orb.is-speaking { animation: voice-speaking 1.1s ease-in-out infinite; }
+        .voice-orb.is-thinking { animation: voice-thinking 2.4s linear infinite; }
+        @keyframes voice-listening { 50% { transform: scale(1.06); box-shadow: 0 0 65px rgba(59,130,246,0.65), inset 0 2px 18px rgba(255,255,255,0.45); } }
+        @keyframes voice-speaking { 50% { transform: scale(1.1); box-shadow: 0 0 78px rgba(59,130,246,0.75), inset 0 2px 22px rgba(255,255,255,0.5); } }
+        @keyframes voice-thinking { to { transform: rotate(360deg); } }
+        .voice-status { min-height: 20px; margin: 0 0 14px; color: #cbd5e1; font-size: 13px; }
+        .voice-transcript { width: 100%; max-height: 90px; overflow-y: auto; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,0.07); color: #e2e8f0; text-align: left; font-size: 12px; line-height: 1.5; white-space: pre-line; }
+        .voice-controls { width: 100%; margin-top: auto; padding-top: 20px; display: flex; justify-content: center; gap: 18px; }
+        .voice-control-btn { width: 52px; height: 52px; border: 0; border-radius: 50%; color: #fff; font-size: 19px; cursor: pointer; transition: transform 0.15s ease, filter 0.15s ease; }
+        .voice-control-btn:hover { transform: scale(1.06); filter: brightness(1.1); }
+        .voice-listen-btn { background: #2563eb; }
+        .voice-end-btn { background: #dc3545; }
+        @media (max-height: 520px) {
+            .voice-box { min-height: 0; padding: 12px 18px; }
+            .voice-orb { width: 96px; height: 96px; margin: 10px auto; font-size: 38px; }
+            .voice-status { margin-bottom: 8px; }
+            .voice-transcript { max-height: 38px; padding: 7px 9px; }
+            .voice-controls { padding-top: 10px; }
+            .voice-control-btn { width: 44px; height: 44px; }
+        }
+        .chat-box { position: fixed; bottom: 80px; right: 20px; width: min(390px, calc(100vw - 28px)); height: min(560px, calc(100vh - 110px)); background: #fff; border-radius: 16px; box-shadow: 0 12px 35px rgba(0,0,0,0.28); display: none; flex-direction: column; z-index: 9998; overflow: hidden; border: 1px solid #dfe3e8; }
+        .chat-head { background: linear-gradient(135deg, #172553, #075E54); color: #fff; padding: 13px 14px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; }
+        .chat-head-title { display: flex; flex-direction: column; line-height: 1.2; }
+        .chat-head-title small { color: #bfe8d7; font-size: 10px; margin-top: 3px; font-weight: normal; }
+        .chat-head-actions { display: flex; gap: 4px; align-items: center; }
+        .chat-head-actions button { background: transparent; border: none; color: #fff; cursor: pointer; padding: 5px 7px; font-size: 14px; }
+        .chat-body { flex: 1; height: auto; padding: 12px; overflow-y: auto; background: #f7f8fa; display: flex; flex-direction: column; gap: 9px; }
+        .msg { padding: 9px 12px; border-radius: 12px; max-width: 88%; font-size: 13px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
+        .bot { background: #fff; align-self: flex-start; border: 1px solid #e4e7eb; border-bottom-left-radius: 4px; }
+        .user { background: #dff3ea; align-self: flex-end; border-bottom-right-radius: 4px; }
+        .chat-suggestions { display: flex; gap: 6px; padding: 8px 10px 0; overflow-x: auto; background: #f7f8fa; }
+        .chat-suggestions button { border: 1px solid #ccd7d2; background: #fff; color: #075E54; border-radius: 999px; padding: 7px 9px; cursor: pointer; font-size: 11px; white-space: nowrap; }
+        .chat-foot { display: flex; align-items: center; gap: 6px; border-top: 1px solid #ddd; background: #fff; padding: 7px 8px; }
+        .chat-foot input { flex: 1; min-width: 0; border: none; padding: 9px 5px; outline: none; }
+        .chat-foot button { background: #075E54; color: #fff; border: none; padding: 0 15px; min-height: 36px; border-radius: 18px; cursor: pointer; }
+        .chat-foot .chat-mic { width: 38px; min-height: 38px; flex: 0 0 38px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #eaf3ff; color: #1769e0; }
+        .voice-wave-icon { height: 19px; display: flex; align-items: center; gap: 2px; }
+        .voice-wave-icon span { width: 2px; height: 7px; border-radius: 2px; background: currentColor; }
+        .voice-wave-icon span:nth-child(2), .voice-wave-icon span:nth-child(4) { height: 13px; }
+        .voice-wave-icon span:nth-child(3) { height: 18px; }
+        .chat-source { font-size: 11px; margin-top: 6px; border-top: 1px solid #eee; padding-top: 6px; color: #555; }
+        .chat-source a { color: #075E54; }
+        .chat-contact-links { display: flex; gap: 8px; padding: 8px; background: #fff; border-top: 1px solid #ddd; }
+        .chat-contact-links a { flex: 1; text-align: center; padding: 8px 4px; border-radius: 16px; background: #e8f5e9; color: #075E54; text-decoration: none; font-size: 12px; font-weight: bold; }
+
+        .float-wa { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: #fff; width: 52px; height: 52px; border-radius: 50%; border: none; font-size: 26px; cursor: pointer; z-index: 9997; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .float-call { position: fixed; bottom: 20px; left: 20px; background: linear-gradient(135deg, #d90429, #ef233c); color: #fff; min-height: 52px; padding: 0 16px; border-radius: 30px; border: none; font-size: 14px; font-weight: bold; cursor: pointer; z-index: 9997; box-shadow: 0 4px 15px rgba(217,4,41,0.4); display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+
+        footer { background: #131921; color: #fff; text-align: center; padding: 25px 4%; margin-top: 40px; font-size: 13px; line-height: 1.6; }
+        .festival-banner {
+            background: linear-gradient(90deg, var(--festival-dark), var(--festival-main), var(--festival-accent), var(--festival-main), var(--festival-dark));
+            color: #ffffff;
+            text-align: center;
+            padding: 12px 16px;
+            font-weight: bold;
+            font-size: 15px;
+            letter-spacing: 0.3px;
+            border-bottom: 2px solid var(--festival-accent);
+            position: relative;
+            z-index: 9999;
+            overflow: hidden;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.35);
+            box-shadow: 0 3px 12px rgba(0,0,0,0.18);
+        }
+        .festival-banner[data-theme="celebration"] { --festival-dark: #7b1fa2; --festival-main: #d81b60; --festival-accent: #ffd54f; }
+        .festival-banner[data-theme="national"] { --festival-dark: #0b3d91; --festival-main: #138808; --festival-accent: #ff9933; }
+        .festival-banner[data-theme="love"] { --festival-dark: #ad1457; --festival-main: #e91e63; --festival-accent: #ffd1dc; }
+        .festival-banner[data-theme="spring"] { --festival-dark: #1b5e20; --festival-main: #43a047; --festival-accent: #ffca28; }
+        .festival-banner[data-theme="eid"] { --festival-dark: #004d40; --festival-main: #00897b; --festival-accent: #ffd54f; }
+        .festival-banner[data-theme="lights"] { --festival-dark: #8e2400; --festival-main: #ef6c00; --festival-accent: #ffeb3b; }
+        .festival-banner[data-theme="autumn"] { --festival-dark: #3e2723; --festival-main: #e65100; --festival-accent: #ffca28; }
+        .festival-banner[data-theme="winter"] { --festival-dark: #0d47a1; --festival-main: #b71c1c; --festival-accent: #ffd700; }
+        .festival-banner::before,
+        .festival-banner::after {
+            content: "✦";
+            position: absolute;
+            top: 50%;
+            color: var(--festival-accent);
+            font-size: 24px;
+            transform: translateY(-50%);
+            animation: festival-twinkle 1.8s ease-in-out infinite alternate;
+        }
+        .festival-banner::before { left: 18px; }
+        .festival-banner::after { right: 18px; }
+        .festival-banner-text { position: relative; z-index: 1; }
+        .festival-decoration {
+            position: fixed;
+            top: -36px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 9997;
+            animation: festival-fall linear infinite;
+        }
+        @keyframes festival-fall {
+            0% { transform: translateY(-5vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.9; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0.15; }
+        }
+        @keyframes festival-twinkle {
+            from { opacity: 0.5; transform: translateY(-50%) scale(0.8); }
+            to { opacity: 1; transform: translateY(-50%) scale(1.15); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .festival-banner::before,
+            .festival-banner::after,
+            .festival-decoration { animation: none; }
+            .festival-decoration { display: none; }
+        }
+    </style>
+<meta name="google-site-verification" content="7Ydlw8o3xEgeDt3ZGRuuxPb4IGB4ZYANtryE9l_xOlM" />
+<title>New India Traders | Stainless Steel Wholesaler & Dealer in Bawana, Delhi</title>
+<meta name="description" content="New India Traders (Prop. Bablu Gupta) is a leading Stainless Steel Wholesaler & Stockist in Bawana, Delhi. Best wholesale rates for Jindal SS Sheets, Coils, Pipes, Plates, Rods, Angles (Grade 304, 202, 316) & CNC Plasma Cutting.">
+<meta name="keywords" content="steel wholesaler in Bawana, stainless steel dealer Delhi, SS sheet coil pipe wholesaler, Jindal steel stockist Bawana, CNC plasma cutting Delhi">
+</head>
+<body>
+
+    <!-- Top Amazon-Style Header -->
+    <nav class="navbar">
+        <div class="logo-area">
+            <h1>HUMAN AI</h1>
+            <span>Live Knowledge + New India Traders | Prop: Bablu Gupta</span>
+        </div>
+
+        <div class="smart-search">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search the store or ask Human AI anything..." oninput="filterProducts()" onkeydown="if(event.key==='Enter'){event.preventDefault(); handleSmartSearch()}">
+                <button type="button" onclick="handleSmartSearch()" aria-label="Search"><i class="fas fa-search"></i></button>
+            </div>
+            <div id="searchResultBox" class="search-result-box" style="display:none;" role="region" aria-live="polite">
+                <div class="search-result-heading">
+                    <strong id="resultTitle">Result</strong>
+                    <button type="button" class="search-result-close" onclick="document.getElementById('searchResultBox').style.display='none'" aria-label="Close search results">&times;</button>
+                </div>
+                <div id="resultContent" class="search-result-content"></div>
+            </div>
+        </div>
+
+        <div class="nav-actions">
+            <a href="tel:+919250259811" class="nav-item">
+                <span>Call Bablu Gupta</span>
+                <b>9250259811</b>
+            </a>
+            <button type="button" class="cart-btn" onclick="openCart()">
+                <i class="fas fa-shopping-cart"></i> Cart <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Category Bar -->
+    <div class="sub-nav">
+        <button class="cat-btn active" onclick="setCategory('All', this)">All Products</button>
+        <button class="cat-btn" onclick="setCategory('Sheet', this)">SS Sheets</button>
+        <button class="cat-btn" onclick="setCategory('Coil', this)">SS Coils</button>
+        <button class="cat-btn" onclick="setCategory('Pipe', this)">SS Pipes</button>
+        <button class="cat-btn" onclick="setCategory('Plate', this)">SS Plates</button>
+        <button class="cat-btn" onclick="setCategory('Rod', this)">SS Rods</button>
+        <button class="cat-btn" onclick="setCategory('Angle', this)">SS Angles</button>
+        <button class="cat-btn" onclick="setCategory('Cutting', this)">Shearing & Plasma Cutting</button>
+    </div>
+
+    <!-- Hero Banner -->
+    <div class="hero-banner">
+        <div class="hero-text">
+            <h2>|| श्री गणेशाय नमः || — Wholesale Stainless Steel Store</h2>
+            <p>Dealers & Stockist: SS Sheet, Coil, Pipe, Plate (Grades: 202, 304, 316, 316L) | Shearing & Plasma Cutting Available</p>
+        </div>
+        <div class="hero-btns">
+            <button type="button" class="h-btn btn-call-ai" onclick="startAIVoiceCall()"><i class="fas fa-headset"></i> AI Sales Call</button>
+            <a href="tel:+919250259811" class="h-btn btn-direct"><i class="fas fa-phone"></i> 9250259811</a>
+            <button type="button" class="h-btn btn-chat" onclick="toggleChat()"><i class="fab fa-whatsapp"></i> Live Chat</button>
+        </div>
+    </div>
+
+    <!-- Product Catalog -->
+    <div class="main-container">
+        <div class="section-title">
+            <span id="catalogHeading">All Stainless Steel Products & Services</span>
+            <span style="font-size:13px; color:#555;">Photos are illustrative; dispatch will be confirmed by the company</span>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+    </div>
+
+    <!-- Shopping Cart & Checkout Modal -->
+    <div class="modal" id="cartModal">
+        <div class="cart-modal-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #ddd; padding-bottom:10px;">
+                <h3>आपका ऑर्डर कार्ट (Order Cart)</h3>
+                <button type="button" onclick="closeCart()" style="border:none; background:none; font-size:24px; cursor:pointer;">&times;</button>
+            </div>
+            <div id="cartItemsList" style="margin:15px 0;">कार्ट खाली है।</div>
+
+            <div class="checkout-form" id="checkoutSection" style="display:none; border-top:2px solid #eee; padding-top:15px;">
+                <h4>कस्टमर डिटेल्स भरें:</h4>
+                <input type="text" id="custName" placeholder="कंपनी या आपका नाम *" required>
+                <input type="tel" id="custPhone" placeholder="मोबाइल नंबर *" required>
+                <textarea id="custNotes" rows="2" placeholder="मोटाई (Thickness), साइज या डिलीवरी पता लिखें..."></textarea>
+                <fieldset class="payment-options">
+                    <legend>Payment method</legend>
+                    <label class="payment-option"><input type="radio" name="paymentMethod" value="cod" onchange="toggleUpiPaymentPanel()" checked> Cash on Delivery (COD)</label>
+                    <label class="payment-option"><input type="radio" name="paymentMethod" value="upi-qr" onchange="toggleUpiPaymentPanel()"> UPI QR (PhonePe, GPay, Paytm)</label>
+                </fieldset>
+                <div class="upi-payment-panel" id="upiPaymentPanel" style="display:none;">
+                    <div class="upi-payment-card">
+                        <h4>Online Payment Karein</h4>
+                        <img src="phonepe-qr.png" alt="PhonePe QR Code - New India Traders">
+                        <p class="upi-merchant">NEW INDIA TRADERS</p>
+                        <p class="upi-apps">PhonePe, GPay, Paytm ya kisi bhi UPI app se scan karein</p>
+                        <p class="upi-caution">Pay only the final amount confirmed by New India Traders. Payment is not verified automatically.</p>
+                    </div>
+                </div>
+                <p class="payment-notice">Product grade, quantity, final price and dispatch must be confirmed by the company. For UPI, verify the recipient and amount before paying; contact us to confirm your payment.</p>
+                <button type="button" class="wa-order-btn" onclick="submitCartOrder()"><i class="fas fa-check-circle"></i> Place Order / Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="orderConfirmationModal" role="dialog" aria-modal="true" aria-labelledby="confirmationTitle">
+        <div class="cart-modal-box">
+            <h3 id="confirmationTitle">Order request created</h3>
+            <p id="confirmationMessage" style="margin-top:8px;"></p>
+            <pre id="confirmationDetails" class="confirm-details"></pre>
+            <a id="confirmationWhatsAppLink" class="wa-order-btn" href="#" target="_blank" rel="noopener noreferrer" style="display:block; text-align:center; text-decoration:none;"><i class="fab fa-whatsapp"></i> Send order on WhatsApp</a>
+            <button type="button" class="confirm-close-btn" onclick="closeOrderConfirmation()">Close</button>
+        </div>
+    </div>
+
+    <!-- Human-like Voice Call Modal -->
+    <div class="modal" id="aiVoiceModal" role="dialog" aria-modal="true" aria-labelledby="voiceTitle">
+        <div class="voice-box">
+            <h3 id="voiceTitle">Priya — Sales Executive</h3>
+            <div id="voiceOrb" class="voice-orb" aria-hidden="true"><i class="fas fa-wave-square"></i></div>
+            <p id="voiceStatus" class="voice-status" aria-live="polite">कॉल कनेक्ट हो रही है...</p>
+            <div id="voiceTranscript" class="voice-transcript"></div>
+            <div class="voice-controls">
+                <button type="button" class="voice-control-btn voice-listen-btn" onclick="listenToCustomer()" aria-label="Start listening"><i class="fas fa-microphone"></i></button>
+                <button type="button" class="voice-control-btn voice-end-btn" onclick="endAIVoiceCall()" aria-label="End voice conversation"><i class="fas fa-phone-slash"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Human-like Chat Box -->
+    <div class="chat-box" id="aiChatBox">
+        <div class="chat-head">
+            <span class="chat-head-title">ChatGPT Assistant <small>AI knowledge, voice & live references</small></span>
+            <div class="chat-head-actions">
+                <button type="button" onclick="clearChat()" title="Clear chat" aria-label="Clear chat"><i class="fas fa-trash-can"></i></button>
+                <button type="button" onclick="toggleChat()" title="Close chat" aria-label="Close chat">&times;</button>
+            </div>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="msg bot" id="chatWelcomeMessage">Namaste! मैं ChatGPT-style assistant हूँ। आप general knowledge, steel grades, product rates या technical questions पूछ सकते हैं।</div>
+        </div>
+        <div class="chat-suggestions" aria-label="Suggested questions">
+            <button type="button" onclick="askSuggestion('304 और 316 steel में क्या फर्क है?')">304 vs 316</button>
+            <button type="button" onclick="askSuggestion('Grade 202 sheet की information दें')">202 sheet</button>
+            <button type="button" onclick="askSuggestion('भारत में stainless steel sheet की cutting के लिए options बताएं')">Cutting options</button>
+            <button type="button" onclick="askSuggestion('Merry Christmas wish करें')">Merry Christmas</button>
+        </div>
+        <div class="chat-foot">
+            <input type="text" id="chatInput" placeholder="यहाँ लिखें..." onkeypress="if(event.key==='Enter') sendMessage()">
+            <button type="button" class="chat-mic" id="chatMicButton" onclick="startAIVoiceCall()" aria-label="Start voice conversation" title="Start voice conversation">
+                <span class="voice-wave-icon" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+            </button>
+            <button type="button" id="chatSendButton" onclick="sendMessage()">भेजें</button>
+        </div>
+        <div class="chat-contact-links">
+            <a href="https://wa.me/919250259811?text=Namaste%2C%20I%20need%20a%20steel%20quote" target="_blank" rel="noopener noreferrer">WhatsApp 9250259811</a>
+            <a href="tel:+919250259811">Call 9250259811</a>
+        </div>
+    </div>
+
+    <button type="button" class="float-call" onclick="startAIVoiceCall()" aria-label="Priya se voice conversation shuru karein" title="Talk with Priya, Sales Executive"><i class="fas fa-microphone" aria-hidden="true"></i> Priya Se Baat Karein (Voice)</button>
+    <button type="button" class="float-wa" onclick="toggleChat()"><i class="fab fa-whatsapp"></i></button>
+
+    <footer>
+        <p><strong>NEW INDIA TRADERS (Prop: Bablu Gupta)</strong></p>
+        <p>Shop No.-1, Firni Road, Near Petrol Pump, Pooth Khurd, Bawana, Delhi-110039</p>
+        <p>Contact: 9250259811, 7982168227 | Email: newindiatrade93@gmail.com</p>
+        <div class="upi-payment-card">
+            <h4>Online Payment Karein</h4>
+            <img src="phonepe-qr.png" alt="PhonePe QR Code - New India Traders">
+            <p class="upi-merchant">NEW INDIA TRADERS</p>
+            <p class="upi-apps">PhonePe, GPay, Paytm ya kisi bhi UPI app se scan karein</p>
+            <p class="upi-caution">Pay only the final amount confirmed by New India Traders. Payment is not verified automatically.</p>
+        </div>
+    </footer>
+
+    <script>
+        const OWNER_WHATSAPP = "919250259811";
+        const WORKER_URL = "https://" + "steel-ai-chat.newindiatrade93.workers.dev/";
+
+        function getFestivalGreetingInstruction() {
+            const today = new Intl.DateTimeFormat("en-IN", {
+                dateStyle: "full",
+                timeZone: "Asia/Kolkata"
+            }).format(new Date());
+
+            return `Customer greeting guidance: Today's date in India is ${today}. When a customer mentions a festival or offers festival wishes, respond with a brief, warm, culturally respectful wish for that festival, in the customer's language, then continue helping with their request. Also include a brief festival wish in an opening greeting when you can confidently identify a festival being celebrated today in India. This applies to festivals across communities and traditions, including Diwali, Holi, Eid, Christmas, New Year, Baisakhi, Gurpurab, Navratri, and others; do not limit wishes to this list or to Christmas. Do not assume a customer's religion or identity, and do not claim a festival is current unless you are confident. Do not add festival wishes to unrelated follow-up answers when no greeting or festival context is relevant.`;
+        }
+
+        // Product Catalog Data (Based on Visiting Card)
+        const products = [
+            { id: 1, name: "Stainless Steel Sheet - 4x8 2B Finish", cat: "Sheet", grade: "Grade to confirm", icon: "fa-layer-group", image: "images/visiting-card-sheet.png", imageAlt: "Plain stainless steel sheet", price: 235, unit: "kg", desc: "4x8 ft stainless steel sheet with 2B finish. Confirm grade and dimensions before ordering." },
+            { id: 2, name: "Stainless Steel Sheet - Grade 202 4x8", cat: "Sheet", grade: "Grade 202", icon: "fa-layer-group", image: "images/visiting-card-sheet.png", imageAlt: "Plain stainless steel sheet", price: 150, unit: "kg", desc: "4x8 ft Grade 202 stainless steel sheet, as listed in the supplied price list." },
+            { id: 3, name: "Stainless Steel Sheet - Grade 316 / 316L", cat: "Sheet", grade: "Grade 316 / 316L", icon: "fa-layer-group", image: "images/visiting-card-sheet.png", imageAlt: "Plain stainless steel sheet", price: null, unit: "kg", desc: "Marine & chemical grade heavy-duty stainless steel sheets. Contact us for the current rate.", quoteOnly: true },
+            { id: 4, name: "Stainless Steel Coil - Grade 304 1500H", cat: "Coil", grade: "Grade 304", icon: "fa-circle-notch", image: "images/visiting-card-coil.png", imageAlt: "Coil shown on the New India Traders visiting card", price: 236, unit: "kg", desc: "Grade 304 stainless steel coil, 1500H as listed in the supplied price list." },
+            { id: 5, name: "Stainless Steel Coil - Grade 304 1250H", cat: "Coil", grade: "Grade 304", icon: "fa-circle-notch", image: "images/visiting-card-coil.png", imageAlt: "Coil shown on the New India Traders visiting card", price: 230, unit: "kg", desc: "Grade 304 stainless steel coil, 1250H as listed in the supplied price list." },
+            { id: 6, name: "SS Round & Square Pipe", cat: "Pipe", grade: "Grade to confirm", icon: "fa-grip-lines", image: "images/visiting-card-square-pipes.png", imageAlt: "Round and square steel pipes shown on the New India Traders visiting card", price: 245, unit: "kg", desc: "Stainless steel pipe. Confirm grade, dimensions and finish before ordering." },
+            { id: 7, name: "Stainless Steel Plate", cat: "Plate", grade: "Grade to confirm", icon: "fa-square", image: "images/visiting-card-sheet-stack.png", imageAlt: "Stack of stainless steel sheets shown on the New India Traders visiting card", price: 235, unit: "kg", desc: "Stainless steel plate. Confirm grade and thickness before ordering." },
+            { id: 8, name: "Shearing Cutter & Plasma Cutting Service", cat: "Cutting", grade: "Job Work", icon: "fa-cut", image: "images/plasma-cutting.jpg", imageAlt: "Worker cutting a metal plate with a plasma torch", imageCredit: '<a href="https://commons.wikimedia.org/wiki/File:Corte_por_plasma.jpg" target="_blank" rel="noopener noreferrer">Photo: Diego Baron Carral</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener noreferrer">CC0</a>', price: null, unit: "job", desc: "Precision CNC Plasma Cutting & Hydraulic Shearing as per your drawing. Contact us for a quote.", quoteOnly: true },
+            { id: 9, name: "Stainless Steel Sheet - 4x8 PVC Finish", cat: "Sheet", grade: "Grade to confirm", icon: "fa-layer-group", image: "images/visiting-card-pvc-sheet.png", imageAlt: "PVC protected stainless steel sheet", price: 245, unit: "kg", desc: "4x8 ft stainless steel sheet with PVC protection. Confirm grade and dimensions before ordering." },
+            { id: 10, name: "Stainless Steel Rod - Grade 304G", cat: "Rod", grade: "Grade 304G", icon: "fa-grip-lines", image: "images/visiting-card-round-pipes.png", imageAlt: "Stainless steel round bars shown on the New India Traders visiting card", price: 235, unit: "kg", desc: "Grade 304G stainless steel rod, as listed in the supplied price list." },
+            { id: 11, name: "Stainless Steel Angles - Grade 304G", cat: "Angle", grade: "Grade 304G", icon: "fa-grip-lines", image: "images/ss-angle.svg", imageAlt: "Stainless steel angle bars", price: 230, unit: "kg", desc: "Grade 304G stainless steel angles, as listed in the supplied price list." },
+            { id: 12, name: "Stainless Steel Coil - Grade 202", cat: "Coil", grade: "Grade 202", icon: "fa-circle-notch", image: "images/visiting-card-coil.png", imageAlt: "Coil shown on the New India Traders visiting card", price: null, unit: "kg", desc: "Ready stock SS 202 coils with slitting & custom weight options. Contact us for the current rate.", quoteOnly: true }
+        ];
+
+        function buildAssistantPrompt(userMessage) {
+            const catalog = products.map(product => {
+                const rate = product.price == null
+                    ? "Quote required; no rate provided"
+                    : `${formatINR(product.price)} per ${product.unit} (supplied list rate; confirm before ordering)`;
+                return `- ${product.name}; category: ${product.cat}; grade: ${product.grade}; rate: ${rate}; details: ${product.desc}`;
+            }).join('\n');
+
+            return `You are the sales assistant for New India Traders in Bawana, Delhi.
+Answer the customer's question helpfully in the language they used. Use the catalog below as the only source for store products, prices, stock, and services. Never invent or change a price, grade, dimension, stock status, delivery promise, or product specification. If information is missing, say it must be confirmed with the store at 9250259811. Listed rates are indicative supplied-list rates, not guaranteed final quotes. Prices are per kg unless the catalog says otherwise.
+${getFestivalGreetingInstruction()}
+
+General stainless-steel guidance: stainless steel is an iron-based alloy whose corrosion resistance comes primarily from chromium; resistance depends on the exact composition, finish, fabrication, and service environment. Grade 304 is a common general-purpose grade. Grade 316/316L is often selected for environments needing increased corrosion resistance, including many chloride-exposed applications, but suitability must be checked against the actual environment and specification. Grade 316L is a lower-carbon variant of 316. Grade 202 may be a lower-cost option in some applications, but it is not a universal substitute for 304 or 316. A 2B label describes a finish, while PVC is protective film; neither identifies the steel grade. Do not promise performance or recommend a grade without asking about the application and confirming material specifications.
+
+Store contact: 9250259811. Address: Shop No.-1, Firni Road, Near Petrol Pump, Pooth Khurd, Bawana, Delhi-110039.
+Store catalog:
+${catalog}
+
+Customer question: ${userMessage}`;
+        }
+
+        let currentCategory = "All";
+        let cart = [];
+
+        function renderProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const grid = document.getElementById('productGrid');
+            const filtered = products.filter(p => {
+                const matchCat = (currentCategory === "All" || p.cat === currentCategory);
+                const matchText = p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query) || p.grade.toLowerCase().includes(query);
+                return matchCat && matchText;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "<p>कोई प्रोडक्ट नहीं मिला। कृपया दूसरा नाम सर्च करें।</p>";
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => `
+                <div class="p-card">
+                    <div>
+                        <div class="p-img">
+                            <span class="grade-tag">${p.grade}</span>
+                            ${p.image ? `<img src="${p.image}" alt="${p.imageAlt}" loading="lazy">` : `<i class="fas ${p.icon}"></i>`}
+                        </div>
+                        ${p.imageCredit ? `<small class="image-credit">${p.imageCredit}</small>` : ""}
+                        <div class="p-title">${p.name}</div>
+                        <div class="stock-tag">Dispatch: confirm by company</div>
+                        <div class="p-desc">${p.desc}</div>
+                    </div>
+                    <button type="button" class="add-cart-btn" onclick="addToCart(${p.id})">
+                        <i class="fas fa-cart-plus"></i> Add to Inquiry Cart
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function setCategory(cat, btn) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('catalogHeading').innerText = (cat === "All") ? "All Stainless Steel Products & Services" : "Category: SS " + cat;
+            renderProducts();
+        }
+
+        function filterProducts() { renderProducts(); }
+
+        function formatINR(amount) {
+            return new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR',
+                maximumFractionDigits: 2
+            }).format(amount);
+        }
+
+        function addToCart(id) {
+            const item = products.find(p => p.id === id);
+            const existing = cart.find(c => c.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...item, qty: 1 });
+            }
+            updateCartUI();
+            alert(item.name + " कार्ट में जुड़ गया है!");
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cartCount').innerText = totalItems;
+            const list = document.getElementById('cartItemsList');
+            const checkout = document.getElementById('checkoutSection');
+
+            if (cart.length === 0) {
+                list.innerHTML = "आपका कार्ट खाली है।";
+                checkout.style.display = "none";
+                return;
+            }
+
+            checkout.style.display = "block";
+            list.innerHTML = cart.map((item, idx) => `
+                <div class="cart-item">
+                    <div style="flex:1;">
+                        <b>${item.name}</b><br>
+                        <small style="color:#555;">${item.grade}</small>
+                    </div>
+                    <div class="qty-controls">
+                        <button onclick="changeQty(${idx}, -1)">-</button>
+                        <span style="margin:0 8px; font-weight:bold;">${item.qty} ${item.unit}</span>
+                        <button onclick="changeQty(${idx}, 1)">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function changeQty(idx, delta) {
+            if (!cart[idx]) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            updateCartUI();
+        }
+
+        function openCart() { document.getElementById('cartModal').style.display = 'flex'; }
+        function closeCart() { document.getElementById('cartModal').style.display = 'none'; }
+        function toggleUpiPaymentPanel() {
+            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+            document.getElementById('upiPaymentPanel').style.display = paymentMethod === "upi-qr" ? "block" : "none";
+        }
+        function closeOrderConfirmation() {
+            document.getElementById('orderConfirmationModal').style.display = 'none';
+        }
+
+        function submitCartOrder() {
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const notes = document.getElementById('custNotes').value.trim();
+            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+
+            if (cart.length === 0) {
+                alert("कृपया पहले कार्ट में प्रोडक्ट जोड़ें।");
+                return;
+            }
+            if (!name || !phone) {
+                alert("कृपया अपना नाम और मोबाइल नंबर ज़रूर भरें।");
+                return;
+            }
+            const phoneDigits = phone.replace(/\D/g, '');
+            if (phoneDigits.length < 10) {
+                alert("कृपया वैध 10-अंक का मोबाइल नंबर भरें।");
+                return;
+            }
+
+            const orderId = "NIT-" + Date.now();
+            const orderItems = cart.map(item => ({ ...item }));
+            const paymentLabel = paymentMethod === "cod"
+                ? "Cash on Delivery (COD)"
+                : "UPI QR (manual payment; not verified)";
+            const itemsText = orderItems.map((item, index) => {
+                return `${index + 1}. ${item.name} — ${item.qty} ${item.unit}`;
+            }).join('\n');
+            const waMessage = `*Order request - New India Traders*\n*Order ID:* ${orderId}\n*Customer:* ${name}\n*Mobile:* ${phone}\n*Payment method:* ${paymentLabel}\n*Items:*\n${itemsText}\n*Size / notes:* ${notes || 'N/A'}\n\nPlease confirm grade, final price and dispatch from the company.`;
+
+            document.getElementById('confirmationTitle').innerText = "Order request created";
+            document.getElementById('confirmationMessage').innerText = paymentMethod === "cod"
+                ? "COD selected. Send this request on WhatsApp. Dispatch and final details will be confirmed by the company."
+                : "UPI QR selected. Pay only the final amount confirmed by New India Traders, then send this order request on WhatsApp so the store can verify your payment. Payment is not verified automatically.";
+            document.getElementById('confirmationDetails').textContent =
+                `Order ID: ${orderId}\nPayment: ${paymentLabel}\nItems:\n${itemsText}`;
+            document.getElementById('confirmationWhatsAppLink').href =
+                `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(waMessage)}`;
+
+            cart = [];
+            updateCartUI();
+            closeCart();
+            document.getElementById('orderConfirmationModal').style.display = 'flex';
+        }
+
+        // Human-like AI Chat & Voice Logic
+        let recognition = null;
+        let isVoiceCallActive = false;
+        let voiceListening = false;
+        let voiceProcessing = false;
+        let voiceHistory = [];
+        const salesLead = {
+            category: null,
+            productId: null,
+            grade: null,
+            quantity: null,
+            dimensions: null,
+            application: null
+        };
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+        function speakText(text, onFinished) {
+            if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+                if (onFinished && isVoiceCallActive) onFinished();
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.resume();
+            const cleanText = String(text).replace(/[*#_]/g, '');
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            utterance.lang = 'hi-IN';
+            utterance.rate = 0.82;
+            utterance.pitch = 1.02;
+            utterance.volume = 1;
+            const availableVoices = window.speechSynthesis.getVoices();
+            const hindiVoices = availableVoices.filter(voice =>
+                voice.lang && voice.lang.toLowerCase().startsWith('hi')
+            );
+            const indianVoices = availableVoices.filter(voice =>
+                voice.lang && (
+                    voice.lang.toLowerCase().startsWith('hi') ||
+                    voice.lang.toLowerCase().startsWith('en-in')
+                )
+            );
+            const femaleVoiceNames = /female|woman|girl|swara|heera|priya|aarti|kalpana|neerja|dhwani|usha|lekha|sapna|zira/i;
+            const soundsFemale = voice => femaleVoiceNames.test(voice.name);
+            const soundsMale = voice => /\b(male|man|ravi|hemant|madhur)\b/i.test(voice.name);
+            const preferredFemaleVoice =
+                hindiVoices.find(voice => soundsFemale(voice) && voice.localService) ||
+                hindiVoices.find(soundsFemale) ||
+                indianVoices.find(voice => soundsFemale(voice) && voice.localService) ||
+                indianVoices.find(soundsFemale) ||
+                availableVoices.find(soundsFemale) ||
+                hindiVoices[0] ||
+                indianVoices.find(voice => !soundsMale(voice)) ||
+                availableVoices[0];
+            if (preferredFemaleVoice) {
+                utterance.voice = preferredFemaleVoice;
+                utterance.lang = preferredFemaleVoice.lang || 'hi-IN';
+            }
+            utterance.onend = () => {
+                if (onFinished && isVoiceCallActive) onFinished();
+            };
+            utterance.onerror = () => {
+                if (onFinished && isVoiceCallActive) onFinished();
+            };
+            window.speechSynthesis.speak(utterance);
+        }
+
+        let welcomeDone = false;
+        let welcomePending = false;
+
+        function isChristmasWishingPeriod() {
+            const parts = new Intl.DateTimeFormat("en-CA", {
+                month: "2-digit",
+                day: "2-digit",
+                timeZone: "Asia/Kolkata"
+            }).formatToParts(new Date());
+            const values = {};
+            parts.forEach(part => {
+                if (part.type !== "literal") values[part.type] = part.value;
+            });
+            return values.month === "12" && Number(values.day) >= 22 && Number(values.day) <= 25;
+        }
+
+        function getAIMerryChristmasGreeting() {
+            return "नमस्कार जी, और न्यू इंडिया ट्रेडर्स की ओर से आपको और आपके परिवार को बहुत-बहुत Merry Christmas! आपका दिन खुशियों, शांति और समृद्धि से भरा रहे। हम Jindal और अन्य प्रमुख ब्रांड्स की स्टेनलेस स्टील शीट, कॉइल, पाइप, प्लेट, रॉड और एंगल सप्लाई करते हैं। आपको किस Grade या स्टेनलेस स्टील प्रोडक्ट की जानकारी चाहिए?";
+        }
+
+        function getAIVoiceChristmasGreeting() {
+            return "नमस्कार जी। न्यू इंडिया ट्रेडर्स की ओर से आपको और आपके परिवार को बहुत-बहुत Merry Christmas। हम जिंदल और अन्य ब्रांड्स की स्टेनलेस स्टील शीट, कॉइल, पाइप, प्लेट और एंगल उपलब्ध करवाते हैं। बताइए, आपको किस प्रोडक्ट या ग्रेड की जानकारी चाहिए?";
+        }
+
+        function updateAIChatGreeting() {
+            if (!isChristmasWishingPeriod()) return;
+            const welcomeMessage = document.getElementById('chatWelcomeMessage');
+            if (welcomeMessage) {
+                welcomeMessage.textContent = getAIMerryChristmasGreeting();
+            }
+        }
+
+        function speakSweetWelcome() {
+            if (
+                welcomeDone ||
+                welcomePending ||
+                isVoiceCallActive ||
+                !('speechSynthesis' in window) ||
+                typeof SpeechSynthesisUtterance === 'undefined'
+            ) {
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.resume();
+            const message = new SpeechSynthesisUtterance(
+                isChristmasWishingPeriod()
+                    ? getAIVoiceChristmasGreeting()
+                    : "नमस्कार! न्यू इंडिया ट्रेडर्स, बवाना में आपका स्वागत है। हमारे यहाँ जिंदल और अन्य प्रमुख ब्रांड्स की स्टेनलेस स्टील शीट, कॉइल, पाइप, प्लेट और सीएनसी कटिंग की सुविधा उपलब्ध है। बताइए, आपको किस उत्पाद या ग्रेड की जानकारी चाहिए? मैं आपकी सहायता के लिए यहाँ हूँ।"
+            );
+            const voices = window.speechSynthesis.getVoices();
+            const hindiVoices = voices.filter(voice =>
+                voice.lang && voice.lang.toLowerCase().startsWith('hi')
+            );
+            const indianVoices = voices.filter(voice =>
+                voice.lang && voice.lang.toLowerCase().startsWith('en-in')
+            );
+            const femaleVoiceNames = /female|woman|girl|swara|heera|priya|aarti|kalpana|neerja|dhwani|usha|lekha|sapna|zira/i;
+            const welcomeVoice =
+                hindiVoices.find(voice => femaleVoiceNames.test(voice.name)) ||
+                indianVoices.find(voice => femaleVoiceNames.test(voice.name)) ||
+                hindiVoices[0] ||
+                indianVoices[0];
+
+            if (welcomeVoice) {
+                message.voice = welcomeVoice;
+                message.lang = welcomeVoice.lang || 'hi-IN';
+            } else {
+                message.lang = 'hi-IN';
+            }
+            message.pitch = 1.02;
+            message.rate = 0.82;
+            message.volume = 1;
+            welcomePending = true;
+            message.onstart = () => {
+                welcomePending = false;
+                welcomeDone = true;
+            };
+            message.onend = () => {
+                welcomePending = false;
+            };
+            message.onerror = () => {
+                welcomePending = false;
+            };
+            window.speechSynthesis.speak(message);
+        }
+
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.addEventListener('voiceschanged', speakSweetWelcome, { once: true });
+        }
+
+        updateAIChatGreeting();
+        speakSweetWelcome();
+
+        ['click', 'touchstart', 'scroll', 'keydown'].forEach(eventType => {
+            window.addEventListener(eventType, function triggerWelcome() {
+                speakSweetWelcome();
+                if (welcomeDone) {
+                    window.removeEventListener(eventType, triggerWelcome);
+                }
+            }, { passive: true });
+        });
+
+        function setVoiceOrbState(state) {
+            const orb = document.getElementById('voiceOrb');
+            orb.classList.remove('is-listening', 'is-speaking', 'is-thinking');
+            if (state) orb.classList.add(state);
+        }
+
+        function startAIVoiceCall() {
+            welcomeDone = true;
+            isVoiceCallActive = true;
+            voiceListening = false;
+            voiceProcessing = false;
+            voiceHistory = [];
+            document.getElementById('aiVoiceModal').style.display = 'flex';
+            document.getElementById('voiceStatus').innerText = "Connected — Priya, Sales Executive";
+            setVoiceOrbState('is-speaking');
+
+            const welcomeMsg = isChristmasWishingPeriod()
+                ? getAIVoiceChristmasGreeting() + " शीट, कॉइल, पाइप, प्लेट, एंगल या कटिंग में किस सेवा की ज़रूरत है?"
+                : "नमस्ते जी! न्यू इंडिया ट्रेडर्स में आपका स्वागत है। हम स्टेनलेस स्टील शीट, कॉइल, पाइप, प्लेट, रॉड और एंगल सप्लाई करते हैं। ग्रेड 202, 304, 316 और 316L का मटेरियल तथा शीयरिंग और प्लाज़्मा कटिंग की सेवा भी उपलब्ध है। आपको शीट, कॉइल, पाइप या कटिंग में से किसकी ज़रूरत है?";
+            document.getElementById('voiceTranscript').textContent = "Priya: " + welcomeMsg;
+            voiceHistory.push({ role: "model", parts: [{ text: welcomeMsg }] });
+
+            speakText(welcomeMsg, () => {
+                if (SpeechRecognition) {
+                    listenToCustomer();
+                } else {
+                    setVoiceOrbState('');
+                    document.getElementById('voiceStatus').innerText = "Voice call ready. Mic support ke liye Chrome ya Edge use karein.";
+                }
+            });
+        }
+
+        function listenToCustomer() {
+            if (!isVoiceCallActive || voiceListening || voiceProcessing || !SpeechRecognition) return;
+
+            recognition = new SpeechRecognition();
+            recognition.lang = 'hi-IN';
+            recognition.interimResults = false;
+            recognition.continuous = true;
+            recognition.maxAlternatives = 1;
+            voiceListening = true;
+            setVoiceOrbState('is-listening');
+            document.getElementById('voiceStatus').innerText = "🎙️ Sun rahe hain... Boliye";
+
+            recognition.onresult = async (event) => {
+                if (!isVoiceCallActive) return;
+                voiceListening = false;
+                voiceProcessing = true;
+                setVoiceOrbState('is-thinking');
+
+                const spokenText = event.results[0][0].transcript.trim();
+                document.getElementById('voiceTranscript').textContent = "Aap: " + spokenText + "\n\nAI soch raha hai...";
+                document.getElementById('voiceStatus').innerText = "⏳ Jawab taiyar ho raha hai...";
+                voiceHistory.push({ role: "user", parts: [{ text: spokenText }] });
+
+                let reply;
+                try {
+                    const response = await fetch(WORKER_URL, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ prompt: spokenText })
+                    });
+                    if (!response.ok) throw new Error(`Chat request failed: ${response.status}`);
+
+                    const data = await response.json();
+                    reply = data.reply || data.choices?.[0]?.message?.content;
+                    const workerErrorPatterns = [
+                        'no longer available',
+                        'retired',
+                        'update your code',
+                        'latest features',
+                        'aistudio.google.com/docs'
+                    ];
+                    if (!reply || workerErrorPatterns.some(pattern =>
+                        reply.toLowerCase().includes(pattern)
+                    )) {
+                        reply = getLocalAssistantReply(spokenText);
+                    }
+                } catch (error) {
+                    reply = getLocalAssistantReply(spokenText);
+                }
+
+                if (!isVoiceCallActive) {
+                    voiceProcessing = false;
+                    return;
+                }
+
+                voiceHistory.push({ role: "model", parts: [{ text: reply }] });
+                document.getElementById('voiceTranscript').textContent = "Aap: " + spokenText + "\n\nPriya: " + reply;
+                document.getElementById('voiceStatus').innerText = "🔊 AI bol raha hai...";
+                setVoiceOrbState('is-speaking');
+                speakText(reply, () => {
+                    voiceProcessing = false;
+                    if (isVoiceCallActive) listenToCustomer();
+                });
+            };
+
+            recognition.onerror = (event) => {
+                voiceListening = false;
+                if (!isVoiceCallActive) return;
+
+                if (event.error === 'no-speech') {
+                    setVoiceOrbState('is-listening');
+                    document.getElementById('voiceStatus').innerText = "🎙️ Aawaaz nahi aayi, phir se boliye...";
+                    setTimeout(() => {
+                        if (isVoiceCallActive) listenToCustomer();
+                    }, 500);
+                } else {
+                    setVoiceOrbState('');
+                    document.getElementById('voiceStatus').innerText = event.error === 'not-allowed'
+                        ? "Mic permission nahi mili. Browser settings mein allow karein."
+                        : "Kuch der ruk kar dubara boliye.";
+                }
+            };
+            recognition.onend = () => {
+                voiceListening = false;
+                if (isVoiceCallActive && !voiceProcessing) {
+                    setTimeout(() => {
+                        if (isVoiceCallActive) listenToCustomer();
+                    }, 300);
+                }
+            };
+
+            try {
+                recognition.start();
+            } catch (error) {
+                voiceListening = false;
+                setVoiceOrbState('');
+                document.getElementById('voiceStatus').innerText = "Mic start nahi ho paya. Mic button dabakar phir koshish karein.";
+                console.error("Voice recognition could not start:", error);
+            }
+        }
+
+        function endAIVoiceCall() {
+            isVoiceCallActive = false;
+            voiceListening = false;
+            voiceProcessing = false;
+            setVoiceOrbState('');
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            if (recognition) {
+                try {
+                    recognition.stop();
+                } catch (error) {
+                    console.warn("Voice recognition could not stop cleanly:", error);
+                }
+            }
+            document.getElementById('aiVoiceModal').style.display = 'none';
+        }
+
+        function toggleChat() {
+            const box = document.getElementById('aiChatBox');
+            box.style.display = (box.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        let chatHistory = [];
+        let chatRequestId = 0;
+        let chatRequestController = null;
+
+        function askSuggestion(question) {
+            document.getElementById('chatInput').value = question;
+            sendMessage();
+        }
+
+        function clearChat() {
+            chatRequestId += 1;
+            if (chatRequestController) {
+                chatRequestController.abort();
+                chatRequestController = null;
+            }
+            document.getElementById('chatSendButton').disabled = false;
+            chatHistory = [];
+            const body = document.getElementById('chatBody');
+            body.innerHTML = '<div class="msg bot">Chat clear हो गई। आप नया सवाल पूछ सकते हैं।</div>';
+        }
+
+        function isStoreQuery(text) {
+            return containsAny(text.toLowerCase(), [
+                "sheet", "coil", "pipe", "plate", "rod", "angle", "cutting", "steel",
+                "stainless", "grade", "202", "304", "316", "shearing", "plasma",
+                "bawana", "delhi", "rate", "price", "quote", "delivery", "payment", "cod",
+                "शीट", "कॉइल", "कॉयल", "पाइप", "प्लेट", "रॉड", "एंगल", "कटिंग",
+                "स्टील", "रेट", "दाम", "भाव", "डिलीवरी", "पेमेंट", "बवाना"
+            ]);
+        }
+
+        async function getLiveKnowledgeSources(question, signal) {
+            const endpoint = "https://en.wikipedia.org/w/api.php";
+            const params = new URLSearchParams({
+                action: "query",
+                list: "search",
+                srsearch: question,
+                srlimit: "3",
+                format: "json",
+                origin: "*"
+            });
+
+            try {
+                const response = await fetch(`${endpoint}?${params}`, { signal });
+                if (!response.ok) throw new Error(`Knowledge search failed: ${response.status}`);
+                const data = await response.json();
+                return (data.query?.search || []).map(item => ({
+                    title: item.title,
+                    snippet: item.snippet.replace(/<[^>]+>/g, " "),
+                    url: `https://en.wikipedia.org/wiki/${encodeURIComponent(item.title.replace(/ /g, "_"))}`
+                }));
+            } catch (error) {
+                if (error.name === "AbortError") throw error;
+                console.warn("Live knowledge lookup unavailable:", error);
+                return [];
+            }
+        }
+
+        function buildKnowledgePrompt(question, sources) {
+            const sourceText = sources.length
+                ? sources.map(source => `- ${source.title}: ${source.snippet} (${source.url})`).join("\n")
+                : "No live sources were retrieved. State clearly that live verification is unavailable.";
+
+            return `You are a ChatGPT-style, helpful multilingual knowledge assistant for this website.
+Answer in the language the customer used. Give direct, practical, accurate answers and distinguish verified facts from opinions or estimates.
+Explain steps clearly, give useful examples, break complex topics into sections, and ask one relevant follow-up question when essential information is missing.
+${getFestivalGreetingInstruction()}
+You may use the following live reference sources, but do not claim to know facts not supported by them or your general knowledge. For current information, recent events, prices, laws, health, weather, and rapidly changing topics, encourage live verification and mention that the sources may not be current.
+Never invent citations or links.
+
+Live reference context:
+${sourceText}
+
+Question:
+${question}`;
+        }
+
+        let smartSearchRequestId = 0;
+
+        function handleSmartSearch() {
+            const requestId = ++smartSearchRequestId;
+            const searchInput = document.getElementById('searchInput');
+            const question = searchInput.value.trim();
+            const resultBox = document.getElementById('searchResultBox');
+            const resultTitle = document.getElementById('resultTitle');
+            const resultContent = document.getElementById('resultContent');
+            if (!question) {
+                resultBox.style.display = 'none';
+                return;
+            }
+            resultBox.style.display = 'block';
+
+            const normalizedQuery = question.toLowerCase();
+            const categoryAliases = {
+                Sheet: ["ss sheet", "ss sheets"],
+                Coil: ["ss coil", "ss coils"],
+                Pipe: ["ss pipe", "ss pipes"],
+                Plate: ["ss plate", "ss plates"],
+                Rod: ["ss rod", "ss rods"],
+                Angle: ["ss angle", "ss angles"],
+                Cutting: ["shearing", "plasma cutting"]
+            };
+            const matchedProducts = products.filter(product =>
+                product.name.toLowerCase().includes(normalizedQuery) ||
+                product.desc.toLowerCase().includes(normalizedQuery) ||
+                product.grade.toLowerCase().includes(normalizedQuery) ||
+                (categoryAliases[product.cat] || []).some(alias =>
+                    alias === normalizedQuery || (normalizedQuery.length >= 3 && alias.includes(normalizedQuery))
+                )
+            );
+
+            if (matchedProducts.length > 0 && question.split(/\s+/).length <= 3) {
+                resultTitle.innerText = "Store Products Found:";
+                resultContent.replaceChildren();
+                matchedProducts.forEach(product => {
+                    const item = document.createElement('div');
+                    item.className = 'search-product-result';
+                    const name = document.createElement('strong');
+                    name.textContent = product.name;
+                    const details = document.createElement('div');
+                    details.textContent = product.desc;
+                    const addButton = document.createElement('button');
+                    addButton.type = 'button';
+                    addButton.className = 'add-cart-btn';
+                    addButton.style.marginTop = '8px';
+                    addButton.textContent = 'Add to Inquiry Cart';
+                    addButton.addEventListener('click', () => addToCart(product.id));
+                    item.append(name, document.createElement('br'), details, addButton);
+                    resultContent.appendChild(item);
+                });
+                return;
+            }
+
+            const sendButton = document.getElementById('chatSendButton');
+            if (sendButton.disabled) return;
+
+            resultTitle.innerText = "Human AI Assistant:";
+            resultContent.textContent = "Soch raha hoon... kripya intezar karein...";
+            const chatInput = document.getElementById('chatInput');
+            chatInput.value = question;
+            sendMessage(reply => {
+                if (requestId === smartSearchRequestId) setAssistantReplyContent(resultContent, reply);
+            }, false);
+        }
+
+        async function sendMessage(onReply, showInChat = true) {
+            const input = document.getElementById('chatInput');
+            const sendBtn = document.getElementById('chatSendButton');
+            const text = input.value.trim();
+            if (!text || sendBtn.disabled) return;
+
+            if (showInChat) appendChatMessage(text, 'user');
+            input.value = '';
+            sendBtn.disabled = true;
+            const userTurn = { role: "user", parts: [{ text }] };
+            if (showInChat) chatHistory.push(userTurn);
+            const requestId = ++chatRequestId;
+            const controller = new AbortController();
+            chatRequestController = controller;
+
+            const typingMessage = showInChat ? appendChatMessage('Typing...', 'bot') : null;
+            if (typingMessage) typingMessage.style.fontStyle = 'italic';
+
+            let reply;
+            let sources = [];
+            try {
+                const conversationTurns = showInChat ? chatHistory : [...chatHistory, userTurn];
+                const conversation = conversationTurns.map(turn => {
+                    const speaker = turn.role === "user" ? "Customer" : "Assistant";
+                    const content = turn.parts.map(part => part.text).join(" ");
+                    return `${speaker}: ${content}`;
+                }).join("\n");
+                const storeQuery = isStoreQuery(text);
+                if (!storeQuery) sources = await getLiveKnowledgeSources(text, controller.signal);
+                if (requestId !== chatRequestId) return;
+                                const prompt = storeQuery
+                    ? buildAssistantPrompt(conversation)
+                    : buildKnowledgePrompt(conversation, sources);
+                const response = await fetch(WORKER_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt }),
+                    signal: controller.signal
+                });
+                if (!response.ok) throw new Error(`Chat request failed: ${response.status}`);
+
+                const data = await response.json();
+                if (requestId !== chatRequestId) return;
+                reply = data.choices?.[0]?.message?.content;
+                const workerErrorPatterns = [
+                    'models/gemini-2.5-flash',
+                    'models/gemini-3.5-flash',
+                    'model models/',
+                    'no longer available',
+                    'retired',
+                    'update your code',
+                    'latest features',
+                    'aistudio.google.com/docs'
+                ];
+                const replyLooksLikeWorkerError = !reply || workerErrorPatterns.some(pattern =>
+                    reply.toLowerCase().includes(pattern)
+                );
+                if (replyLooksLikeWorkerError) {
+                    reply = getLocalAssistantReply(text);
+                }
+            } catch (error) {
+                if (requestId !== chatRequestId || error.name === "AbortError") return;
+                console.error('AI chat request failed; using the local assistant:', error);
+                reply = getLocalAssistantReply(text);
+            } finally {
+                if (requestId === chatRequestId) {
+                    if (typingMessage) typingMessage.remove();
+                    if (showInChat) {
+                        chatHistory.push({ role: "model", parts: [{ text: reply }] });
+                        appendChatMessage(reply, 'bot');
+                        if (sources.length) appendChatSources(sources);
+                    }
+                    chatRequestController = null;
+                    sendBtn.disabled = false;
+                    if (showInChat) input.focus();
+                    if (onReply) onReply(reply);
+                }
+            }
+        }
+
+        function appendChatMessage(text, sender) {
+            const body = document.getElementById('chatBody');
+            const message = document.createElement('div');
+            message.className = `msg ${sender}`;
+            setAssistantReplyContent(message, text);
+            body.appendChild(message);
+            body.scrollTop = body.scrollHeight;
+            return message;
+        }
+
+        function setAssistantReplyContent(container, text) {
+            const catalogLinkMatch = text.match(/<a\s+href=["']brands-catalog\.html["'][^>]*>([\s\S]*?)<\/a>/i);
+            if (catalogLinkMatch) {
+                container.replaceChildren(document.createTextNode(text.slice(0, catalogLinkMatch.index)));
+                const catalogLink = document.createElement('a');
+                catalogLink.href = 'brands-catalog.html';
+                catalogLink.target = '_blank';
+                catalogLink.rel = 'noopener noreferrer';
+                catalogLink.style.color = '#007185';
+                catalogLink.style.fontWeight = 'bold';
+                catalogLink.style.textDecoration = 'underline';
+                catalogLink.textContent = catalogLinkMatch[1];
+                container.appendChild(catalogLink);
+                container.appendChild(document.createTextNode(text.slice(catalogLinkMatch.index + catalogLinkMatch[0].length)));
+            } else {
+                container.textContent = text;
+            }
+        }
+
+        function appendChatSources(sources) {
+            const body = document.getElementById('chatBody');
+            const sourceBox = document.createElement('div');
+            sourceBox.className = 'chat-source';
+            const heading = document.createElement('strong');
+            heading.textContent = 'Related Wikipedia search results (not necessarily cited in the answer):';
+            sourceBox.appendChild(heading);
+            sourceBox.appendChild(document.createElement('br'));
+            sources.forEach((source, index) => {
+                if (index > 0) sourceBox.appendChild(document.createTextNode(' · '));
+                const link = document.createElement('a');
+                link.href = source.url;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.textContent = source.title;
+                sourceBox.appendChild(link);
+            });
+            body.appendChild(sourceBox);
+            body.scrollTop = body.scrollHeight;
+        }
+
+        function containsAny(text, terms) {
+            return terms.some(term => text.includes(term));
+        }
+
+        function updateSalesLead(text) {
+            const categories = [
+                { name: "Sheet", terms: ["sheet", "sheets", "शीट", "चादर"] },
+                { name: "Coil", terms: ["coil", "coils", "कॉइल", "कॉयल"] },
+                { name: "Pipe", terms: ["pipe", "pipes", "पाइप"] },
+                { name: "Plate", terms: ["plate", "plates", "प्लेट"] },
+                { name: "Rod", terms: ["rod", "rods", "रॉड"] },
+                { name: "Angle", terms: ["angle", "angles", "एंगल"] },
+                { name: "Cutting", terms: ["cut", "cutting", "shearing", "plasma", "कटिंग"] }
+            ];
+            const matchedCategory = categories.find(category => containsAny(text, category.terms));
+            const gradeMatch = text.match(/\b(202|304|316l?|304g)\b/i);
+
+            if (matchedCategory && matchedCategory.name !== salesLead.category) {
+                salesLead.category = matchedCategory.name;
+                salesLead.productId = null;
+                salesLead.grade = null;
+                salesLead.quantity = null;
+                salesLead.dimensions = null;
+                salesLead.application = null;
+            }
+            if (gradeMatch) {
+                const grade = gradeMatch[1].toUpperCase();
+                if (salesLead.grade !== grade) salesLead.productId = null;
+                salesLead.grade = grade;
+            }
+
+            if (salesLead.category) {
+                const grade = salesLead.grade;
+                let productId = null;
+                if (salesLead.category === "Sheet") {
+                    if (grade === "316" || grade === "316L") productId = 3;
+                    else if (grade === "202") productId = 2;
+                    else if (containsAny(text, ["pvc"])) productId = 9;
+                    else if (containsAny(text, ["2b"])) productId = 1;
+                } else if (salesLead.category === "Coil") {
+                    if (grade === "202") productId = 12;
+                    else if (grade === "304" && containsAny(text, ["1500"])) productId = 4;
+                    else if (grade === "304" && containsAny(text, ["1250"])) productId = 5;
+                } else if (salesLead.category === "Pipe") {
+                    productId = 6;
+                } else if (salesLead.category === "Plate") {
+                    productId = 7;
+                } else if (salesLead.category === "Rod" && grade === "304G") {
+                    productId = 10;
+                } else if (salesLead.category === "Angle" && grade === "304G") {
+                    productId = 11;
+                } else if (salesLead.category === "Cutting") {
+                    productId = 8;
+                }
+                if (productId) salesLead.productId = productId;
+            }
+
+            const quantityMatch = text.match(/(\d+(?:\.\d+)?)\s*(kg|kgs|kilograms?|kilo|किलो|tonnes?|tons?|mt|टन|pieces?|pcs|पीस)(?=\s|$|[,.])/i);
+            if (quantityMatch) salesLead.quantity = `${quantityMatch[1]} ${quantityMatch[2]}`;
+            const dimensionsMatch = text.match(/(\d+(?:\.\d+)?\s*[x×]\s*\d+(?:\.\d+)?(?:\s*(?:ft|feet|mm|cm|inch|in))?|\d+(?:\.\d+)?\s*(?:mm|gauge|g|गेज))/i);
+            if (dimensionsMatch) salesLead.dimensions = dimensionsMatch[1].trim();
+            if (containsAny(text, ["kitchen", "किचन", "food", "marine", "chemical", "furniture", "फर्नीचर", "fabrication", "फैब्रिकेशन", "construction"])) {
+                salesLead.application = text;
+            }
+        }
+
+        function getNextSalesQuestion() {
+            if (!salesLead.category) return "Aapko sheet, coil, pipe, plate, rod ya angle me se kis item ki requirement hai?";
+            if (!salesLead.productId) {
+                if (salesLead.category === "Sheet") return "Sheet ka grade (202/304/316), finish (2B/PVC) aur thickness kya chahiye?";
+                if (salesLead.category === "Coil") return "Coil ka grade aur width (1250H ya 1500H) bata denge?";
+                if (salesLead.category === "Rod" || salesLead.category === "Angle") return "Grade 304G chahiye? Size/profile kya rahega?";
+                return "Kaunsa grade, size ya specification chahiye?";
+            }
+            if (salesLead.category === "Cutting") {
+                if (!salesLead.dimensions) return "Cutting ke liye drawing, thickness aur approximate area/pieces share karenge?";
+                return "Job location aur expected quantity bata denge?";
+            }
+            if (!salesLead.quantity) return "Approx kitni quantity chahiye (kg me)?";
+            if (!salesLead.dimensions) return "Thickness aur exact size/finish kya chahiye?";
+            return "Delivery kis city ya PIN code par chahiye?";
+        }
+
+        function getLocalAssistantReply(message) {
+            const text = message.toLowerCase().trim();
+            updateSalesLead(text);
+
+            if (containsAny(text, ["merry christmas", "christmas wish", "क्रिसमस", "christmas"])) {
+                return getAIMerryChristmasGreeting();
+            }
+
+            // 1. Brand catalog photos
+            if (containsAny(text, ["pic", "pics", "photo", "photos", "image", "images", "dikhao", "dekhna", "catalog", "catalogue", "gallery"])) {
+                return `Sabhi Indian aur International brands (Jindal, SAIL, Rimjhim, Viraj, POSCO, Outokumpu, Nippon, Acerinox) ki steel photos, grades, gauge, mm, inchi aur 4x8 / 2x2 sizes dekhne ke liye humare Brand Catalog page par jayein: 👉 <a href="brands-catalog.html" target="_blank" style="color:#007185; font-weight:bold; text-decoration:underline;">Yahan Click Karke Sabhi Brands Ki Photos Dekhein</a>. Exact rate aur Jindal ke best deals ke liye humare owner Bablu Gupta ji se 9250259811 par baat karein.`;
+            }
+
+            // 2. International steel brands
+            if (containsAny(text, ["outokumpu", "posco", "nippon", "acerinox", "thyssenkrupp", "baosteel", "international", "world", "foreign", "imported"])) {
+                return "Humare paas world ke top stainless steel brands jaise Outokumpu (Finland), POSCO (South Korea), Nippon Steel (Japan), aur Acerinox (Spain) ki jankari aur import-grade material (304L, 316L, Duplex, Mirror/Hairline finish, 0.5mm se 40mm, 4x8 ft, 2x2 ft) uplabdh hai. Lekin Indian market mein fastest delivery, exact gauge aur best price-to-quality ke liye hum aapko Jindal Stainless (JSL) recommend karenge. Kya main aapko inki pic aur Grade, Gauge, MM, Inchi, 4x8 ya 2x2 size ki detail dikhaun? Live rate ke liye owner Bablu Gupta ji (9250259811) se sampark karein.";
+            }
+
+            // 3. Indian steel brands
+            if (containsAny(text, ["sail", "rimjhim", "viraj", "shah", "hisar", "local", "commercial", "other", "dusra", "doosra", "aur brand"])) {
+                return "New India Traders par aapko sabhi Indian steel brands jaise SAIL (Salem), Rimjhim Ispat, Viraj Profiles, Shah Alloys aur Jindal Hisar ka material mil jayega. Lekin 100% original chemical grade, exact gauge/mm accuracy aur zero-rust warranty ke liye humari khas salah Jindal Stainless (JSL) lene ki rahegi. Kya aapko inki pic dekhni hai ya rate, Grade (202/304/316), Gauge, MM, Inchi (pipes/angles), aur 4x8 / 2x2 size ki jankari chahiye? Best deal ke liye owner Bablu Gupta ji ko 9250259811 par call ya WhatsApp karein.";
+            }
+
+            // 4. General brand questions
+            if (containsAny(text, ["brand", "brands", "make", "company", "jindal", "जिंदल", "ब्रांड", "quality"])) {
+                return "New India Traders par humara sabse best aur top-selling brand Jindal Stainless (JSL) hai—isme aapko exact gauge, original grade (202, 304, 316) aur best finish ki guarantee milti hai. Iske alawa humare paas SAIL, Rimjhim, Viraj aur world ke top brands (POSCO, Outokumpu, Nippon, Acerinox) bhi uplabdh hain. Kya main aapko inki pic dikhaun aur aapko kis Grade, Gauge, MM, Inchi ya Size (4x8, 2x2) ka rate chahiye? Seedha baat karne ke liye owner Bablu Gupta ji (9250259811) ko call karein.";
+            }
+
+            // 1. PVC Sheet vs Normal Sheet Difference
+            if (text.includes("pvc") && containsAny(text, ["diff", "deff", "farq", "fark", "antar", "kya", "kiya", "vs", "normal", "sheet", "info", "information", "detail"])) {
+                return "Normal SS Sheet bina kisi plastic layer ke aati hai, jabki PVC Finish SS Sheet par ek protective plastic film chadhi hoti hai. Yeh PVC film cutting, bending aur transport ke dauran sheet ko scratch aur nishan se bachati hai, aur kaam pura hone par aasani se utar jati hai. Humare paas 202, 304 aur 316 grade mein dono uplabdh hain. Aapko kaunsa grade aur thickness chahiye?";
+            }
+
+            // 2. Grade 202 vs 304 vs 316 Information & Difference
+            if (containsAny(text, ["202", "304", "316", "grade"]) && containsAny(text, ["diff", "deff", "farq", "fark", "antar", "better", "accha", "vs", "info", "information", "detail", "kya"])) {
+                return "Grade 202 budget-friendly hota hai aur indoor furniture ya normal fabrication ke liye best hai. Grade 304 mein nickel zyada hota hai, isliye isme jung (rust) nahi lagta aur yeh commercial kitchen, chemical aur outdoor kaam ke liye sabse zyada chalta hai. Grade 316 heavy chemical aur marine use ke liye hota hai. Aapko kis grade mein material chahiye?";
+            }
+
+            // 3. SS Coil Information
+            if (containsAny(text, ["coil", "कोइल", "कॉइल"]) && containsAny(text, ["info", "information", "about", "kya", "kiya", "detail", "details", "jankari", "use", "fayda"])) {
+                return "Stainless Steel (SS) Coil ek lamba rolled steel patra hota hai jo continuous roll ke roop mein aata hai. Iska sabse bada fayda yeh hai ki aap apni zaroorat ke hisab se kisi bhi length mein sheet katwa sakte hain, jisse wastage bilkul nahi hoti. Humare paas Jindal aur sabhi grades (202, 304, 316) mein Normal aur PVC Finish Coils uplabdh hain. Aapko kis width aur thickness ka coil chahiye?";
+            }
+
+            // 4. SS Sheet Information
+            if (containsAny(text, ["sheet", "शीट", "पतरा"]) && containsAny(text, ["info", "information", "about", "kya", "kiya", "detail", "details", "jankari", "use"])) {
+                return "Stainless Steel (SS) Sheet patli aur flat steel chadar hoti hai jo 4x8 ft, 4x10 ft aur custom sizes mein aati hai. Iska use commercial kitchen equipment, lift panels, doors, aur furniture fabrication mein hota hai. Humare paas 2B, Matte, Mirror aur PVC finish mein Jindal aur sabhi grades (202, 304, 316) uplabdh hain. Aapko kaunsa size aur gauge chahiye?";
+            }
+
+            // 5. SS Plate Information
+            if (containsAny(text, ["plate", "प्लेट"]) && containsAny(text, ["info", "information", "about", "kya", "kiya", "detail", "details", "jankari", "use"])) {
+                return "Stainless Steel (SS) Plate heavy thickness (3mm se lekar 50mm+ tak) wali mazboot steel sheet hoti hai. Iska istemal heavy machinery, base plates, tanks aur industrial structures banane mein hota hai. Humare paas Grade 304 aur 316 mein Jindal make plates aur CNC plasma cutting service uplabdh hai. Aapko kitni mm thickness ki plate chahiye?";
+            }
+
+            // 6. SS Pipe & Tube Information
+            if (containsAny(text, ["pipe", "tube", "पाइप"]) && containsAny(text, ["info", "information", "about", "kya", "kiya", "detail", "details", "jankari", "use"])) {
+                return "Stainless Steel (SS) Pipe round, square aur rectangular shapes mein aata hai. Round pipes railings, plumbing aur industrial lines mein lagte hain, jabki square/rectangular pipes gate, furniture aur frame banane ke kaam aate hain. Humare paas Jindal aur sabhi grades (202, 304, 316) mein sabhi OD aur gauge uplabdh hain. Aapko round chahiye ya square pipe?";
+            }
+
+            // 7. SS Rod / Bar Information
+            if (containsAny(text, ["rod", "bar", "sariya", "सरिया", "रॉड"]) && containsAny(text, ["info", "information", "about", "kya", "kiya", "detail", "details", "jankari", "use"])) {
+                return "Stainless Steel (SS) Rod (Round, Square aur Hex Bar) thos (solid) steel bar hota hai jo shafting, fasteners, machine parts, grills aur heavy fabrication mein istemal hota hai. Humare paas Bright aur Black finish mein Grade 202, 304 aur 316 rods alag-alag diameter (mm) mein uplabdh hain. Aapko kitne mm ki rod chahiye?";
+            }
+
+            // 8. SS L-Angle & Patti (Flat Bar) Information
+            if (containsAny(text, ["angle", "patti", "flat", "एंगल", "पत्ती"]) && containsAny(text, ["info", "information", "about", "kya", "kiya", "detail", "details", "jankari", "use"])) {
+                return "SS L-Angle (L-shape) aur SS Patti (Flat Bar) ka istemal frame support, racks, kitchen tables, brackets aur structure ko mazbooti dene ke liye hota hai. Humare paas Grade 202, 304 aur 316 mein sabhi standard sizes aur thickness mein Angles aur Patti ready stock mein hain. Aapko kaunsa size chahiye?";
+            }
+
+            // 9. CNC Plasma Cutting & Shearing Service Information
+            if (containsAny(text, ["cutting", "plasma", "shearing", "cnc", "कटिंग", "शियरिंग"]) && containsAny(text, ["info", "information", "about", "kya", "kiya", "detail", "details", "jankari", "service", "work"])) {
+                return "New India Traders par hum high-precision CNC Plasma Cutting aur Hydraulic Shearing service dete hain. Isse aap moti SS plates ya sheets ko bina kisi kharab edge ke apne exact design aur size mein katwa sakte hain. Apna drawing ya size WhatsApp (9250259811) par bhej kar turant quote lein.";
+            }
+
+            // 1. Specific Other Brands Info + Jindal Sales Pitch + Owner Contact
+            if (text.includes("sail")) {
+                return "SAIL (Steel Authority of India Limited) ek bharosemand government PSU brand hai jo heavy industrial aur structural stainless steel ke liye jana jata hai—yeh humare paas uplabdh hai. Lekin commercial kitchen, fabrication aur best surface finish ke liye hum aapko Jindal Stainless (JSL) lene ki salah denge, kyunki Jindal ki gauge accuracy aur rust-resistance sabse behtar hoti hai. Exact rate aur order ke liye aap humare owner Bablu Gupta ji se seedha 9250259811 par call ya WhatsApp karke baat kar sakte hain.";
+            }
+
+            if (text.includes("rimjhim")) {
+                return "Rimjhim Ispat ek popular Indian steel brand hai jo budget-friendly Grade 202 aur 304 sheets, coils aur rods ke liye jana jata hai—yeh humare paas mil jayega. Lekin agar aap long-life aur zero-rust guarantee chahte hain, toh humari khas salah Jindal Stainless (JSL) lene ki rahegi aur rate mein bhi zyada farq nahi aata. Best quote aur deal ke liye humare owner Bablu Gupta ji ko 9250259811 par call ya WhatsApp karein.";
+            }
+
+            if (text.includes("viraj")) {
+                return "Viraj Profiles stainless steel rods, wires, angles aur fasteners ke liye ek bada export brand hai—humare paas iska stock mil jayega. Saath hi agar aapko sheets, coils ya pipes mein top finish aur certified quality chahiye, toh Jindal Stainless (JSL) humara sabse best-selling brand hai. Live rate aur booking ke liye seedha humare owner Bablu Gupta ji se 9250259811 par sampark karein.";
+            }
+
+            if (containsAny(text, ["shah", "hisar", "local", "commercial", "other", "dusra", "doosra", "aur brand", "alawa"])) {
+                return "Ji bilkul! New India Traders par aapko sabhi commercial aur standard brands (jaise Jindal Hisar, Shah Alloys, Rimjhim, SAIL) ka material mil jayega. Lekin humari taraf se aapko Jindal Stainless (JSL) lene ki khas salah rahegi kyunki isme exact gauge, original chemical grade aur 100% rust-free quality milti hai. Aapke brand aur size ke exact live rate ke liye humare owner Bablu Gupta ji se 9250259811 par call ya WhatsApp par zaroor baat karein.";
+            }
+
+            // 2. General Brand Query (Hamesha Jindal ko promote kare + Owner Contact)
+            if (containsAny(text, ["brand", "make", "company", "jindal", "जिंदल", "ब्रांड", "quality"])) {
+                return "New India Traders par humara sabse best aur top-selling brand Jindal Stainless (JSL) hai—isme aapko 100% original grade (202, 304, 316), exact gauge aur mirror/2B finish ki guarantee milti hai. Agar aapko budget ke hisab se koi aur brand (jaise SAIL, Rimjhim, Viraj) bhi chahiye toh woh bhi humare paas uplabdh hai. Exact rate aur order confirm karne ke liye humare owner Bablu Gupta ji se seedha 9250259811 par call ya WhatsApp karein.";
+            }
+
+            if (containsAny(text, ["address", "पता", "कहाँ", "location"])) {
+                return "हमारा पता Shop No.-1, Firni Road, Near Petrol Pump, Pooth Khurd, Bawana, Delhi-110039 है। Delivery आपके PIN code पर confirm होगी। आप हमें WhatsApp या call कर सकते हैं: 9250259811.";
+            }
+
+            if (containsAny(text, ["delivery", "deliver", "डिलीवरी", "भेजोगे", "भेज सकते"])) {
+                return "Delivery आपके location, item और quantity पर depend करेगी—मैं बिना PIN code के promise नहीं करना चाहूँगा। अपना city/PIN code बताएं या 9250259811 पर WhatsApp/call करके confirm करें।";
+            }
+
+            if (containsAny(text, ["cod", "cash on delivery", "upi", "card", "payment", "पेमेंट", "भुगतान"])) {
+                return "Checkout या page के नीचे दिए PhonePe QR से UPI payment कर सकते हैं। कृपया केवल New India Traders से confirm की गई final राशि pay करें और payment verification के लिए 9250259811 पर WhatsApp या call करें।";
+            }
+
+            if (containsAny(text, ["cheap", "cheaper", "discount", "कम दाम", "सस्ता", "महंगा", "महँगा", "negotiate"])) {
+                return "समझ सकता हूँ—bulk order में सही rate ज़रूरी होता है। Grade, thickness, finish और quantity एक जैसी हों तभी comparison सही रहेगा। अपनी specification और quantity बताएं; final quote के लिए 9250259811 पर WhatsApp/call कर सकते हैं।";
+            }
+
+            const askingPrice = containsAny(text, ["rate", "price", "cost", "how much", "कितना", "कितनी", "रेट", "भाव", "दाम", "कीमत"]);
+            if (!askingPrice && salesLead.category === "Coil" && containsAny(text, ["1500", "1500h"])) {
+                return "Badhiya! 1500H (lagbhag 1500mm / 5 feet) width ka SS Coil option price list mein listed hai. Grade 304 1500H ka indicative list rate ₹236/kg hai; final rate aur availability confirm karni hogi. Apna grade (202/304/316), gauge/thickness aur quantity (kg/ton) bata dein, ya Bablu Gupta ji se 9250259811 par confirm karein.";
+            }
+            if (!askingPrice && salesLead.category === "Coil" && containsAny(text, ["1250", "1250h"])) {
+                return "Badhiya! 1250H (lagbhag 1250mm / 4 feet) width ka SS Coil option price list mein listed hai. Grade 304 1250H ka indicative list rate ₹230/kg hai; final rate aur availability confirm karni hogi. Apna grade (202/304/316), gauge/thickness aur quantity (kg/ton) bata dein, ya Bablu Gupta ji se 9250259811 par confirm karein.";
+            }
+            if (askingPrice && salesLead.category === "Coil" && salesLead.grade === "304" && !containsAny(text, ["1500", "1250"])) {
+                return "Supplied list में Grade 304 coil के rates हैं: 1500H ₹236/kg और 1250H ₹230/kg। ये list rates हैं; final rate/availability confirm करें। आपको कौन-सी width और कितनी quantity चाहिए?";
+            }
+            if (askingPrice && salesLead.category === "Sheet" && salesLead.grade === "304" && !salesLead.productId) {
+                return "Grade 304 sheet का अलग rate list में नहीं है। List में 4x8 2B ₹235/kg और 4x8 PVC ₹245/kg है, लेकिन इन दोनों entries का grade specified नहीं है। Exact finish/thickness बताएं; Grade 304 rate 9250259811 पर confirm करें।";
+            }
+            if (askingPrice && !salesLead.category && salesLead.grade === "304") {
+                return "Supplied list में Grade 304 coil 1500H ₹236/kg और 1250H ₹230/kg है; 304G rod ₹235/kg और 304G angle ₹230/kg listed हैं। Sheet/pipe के rates में grade specified नहीं है, इसलिए उन्हें Grade 304 का rate नहीं कहूँगा। आपको कौन-सा item चाहिए?";
+            }
+            if (askingPrice && !salesLead.category && salesLead.grade === "202") {
+                return "Supplied list में Grade 202 4x8 sheet ₹150/kg है। Grade 202 coil का rate list में नहीं है और quote पर confirm होगा। आपको sheet चाहिए या coil?";
+            }
+            if (askingPrice && salesLead.productId) {
+                const product = products.find(item => item.id === salesLead.productId);
+                if (product.price == null) {
+                    return `${product.name} का rate list में नहीं है, इसलिए मैं price नहीं बनाऊँगा। Size और quantity बताएं; current quote के लिए 9250259811 पर WhatsApp/call करें।`;
+                }
+                const gradeNote = product.grade === "Grade to confirm"
+                    ? " इस list entry में grade नहीं दिया है; सही grade store से confirm करें।"
+                    : "";
+                return `${product.name} का supplied list rate ${formatINR(product.price)} per kg है। Final rate और availability order से पहले confirm होगी।${gradeNote} ${getNextSalesQuestion()}`;
+            }
+            if (askingPrice) {
+                return `सही rate बताने के लिए product, grade/finish और quantity match करना ज़रूरी है। ${getNextSalesQuestion()} List से बाहर के items का quote 9250259811 पर WhatsApp/call करके लें।`;
+            }
+
+            if (containsAny(text, ["difference", "compare", "versus", " vs ", "फर्क", "अंतर", "कौन सा grade", "कौनसा grade", "best grade", "which grade"])) {
+                return "हमारे catalog में Grade 304 corrosion-resistant applications के लिए और Grade 202 एक economical option के रूप में listed है। सही choice आपके काम और environment पर depend करती है—आप material कहाँ use करेंगे?";
+            }
+
+            if (containsAny(text, ["quality", "best", "suggest", "recommend", "क्वालिटी"])) {
+                return "सही grade आपके application, environment और budget पर depend करता है—बिना use-case जाने गलत suggestion नहीं दूँगा। Material कहाँ use होगा और कौन-सी finish/thickness चाहिए?";
+            }
+
+            if (salesLead.productId) {
+                const product = products.find(item => item.id === salesLead.productId);
+                if (product.price == null) {
+                    return `${product.name} के लिए quote confirm करना होगा। Grade, size और quantity बताएं; store से rate check करने के लिए 9250259811 पर WhatsApp/call करें।`;
+                }
+                const gradeNote = product.grade === "Grade to confirm"
+                    ? " इस list entry का grade specified नहीं है, इसे order से पहले confirm करें।"
+                    : "";
+                return `Ji, ${product.name} एक relevant option हो सकता है। Supplied list rate ${formatINR(product.price)}/kg है।${gradeNote} Approx quantity और size क्या चाहिए?`;
+            }
+
+            if (salesLead.category) {
+                return `Ji, ${salesLead.category.toLowerCase()} के लिए सही specification match कर लेते हैं ताकि गलत item या rate न बताऊँ। ${getNextSalesQuestion()}`;
+            }
+
+            if (salesLead.grade === "304") {
+                return "Grade 304 को आम तौर पर बेहतर corrosion resistance की जरूरत वाले कामों के लिए चुना जाता है। सही suitability environment और specification पर depend करती है—आप इसे किस काम में use करेंगे?";
+            }
+            if (salesLead.grade === "202") {
+                return "Grade 202 catalog में economical option के रूप में listed है। सही choice आपके use-case और environment पर depend करेगी—material कहाँ use होगा?";
+            }
+            if (salesLead.grade === "316" || salesLead.grade === "316L") {
+                return "Grade 316/316L sheet catalog में listed है, लेकिन इसका rate quote पर confirm होगा। अपना application, thickness और quantity बताएं या 9250259811 पर call/WhatsApp करें।";
+            }
+
+            if (containsAny(text, ["hello", "hi", "namaste", "नमस्ते", "नमस्कार", "राम राम"])) {
+                return "नमस्ते जी! New India Traders में स्वागत है। आपको किस raw material की जरूरत है—sheet, coil, pipe, plate, rod या angle? Grade और quantity बताएं, मैं सही listing और rate समझने में मदद करूँगा।";
+            }
+
+            if (salesLead.grade) {
+                return `Grade ${salesLead.grade} noted. इस grade में sheet, coil, pipe, rod या angle में से क्या चाहिए? ${getNextSalesQuestion()}`;
+            }
+
+            return "Ji, मैं आपकी requirement समझकर सही material और list rate बताने में मदद करूँगा। Product, grade और approximate quantity बताएं। Final rate/availability के लिए 9250259811 पर WhatsApp या call भी कर सकते हैं।";
+        }
+        // Initial Render
+        renderProducts();
+    </script>
+    <script>
+        const FESTIVAL_LEAD_DAYS = 3;
+        const FESTIVAL_FIXED_DATES = [
+            { name: "New Year", month: 1, day: 1, theme: "celebration", icons: ["🎉", "✨", "🎊"] },
+            { name: "Republic Day", month: 1, day: 26, theme: "national", icons: ["🇮🇳", "✨", "🎉"] },
+            { name: "Valentine's Day", month: 2, day: 14, theme: "love", icons: ["❤️", "🌹", "✨"] },
+            { name: "Baisakhi", month: 4, day: 14, theme: "spring", icons: ["🌼", "🌾", "✨"] },
+            { name: "Labour Day", month: 5, day: 1, theme: "national", icons: ["🌟", "🎉", "✨"] },
+            { name: "Independence Day", month: 8, day: 15, theme: "national", icons: ["🇮🇳", "✨", "🎉"] },
+            { name: "Teachers' Day", month: 9, day: 5, theme: "spring", icons: ["🌼", "📚", "✨"] },
+            { name: "Gandhi Jayanti", month: 10, day: 2, theme: "national", icons: ["🇮🇳", "🕊️", "✨"] },
+            { name: "Halloween", month: 10, day: 31, theme: "autumn", icons: ["🎃", "🦇", "✨"] },
+            { name: "Children's Day", month: 11, day: 14, theme: "celebration", icons: ["🎈", "🎉", "✨"] },
+            { name: "Christmas", month: 12, day: 25, theme: "winter", icons: ["🎄", "❄️", "✨"] }
+        ];
+        // Add locally verified movable festival dates for each new year here.
+        const FESTIVAL_MOVABLE_DATES = {
+            2026: [
+                { name: "Maha Shivaratri", date: "2026-02-15", theme: "spring", icons: ["🪷", "✨", "🌙"] },
+                { name: "Holika Dahan", date: "2026-03-03", theme: "spring", icons: ["🔥", "🌼", "✨"] },
+                { name: "Holi", date: "2026-03-04", theme: "spring", icons: ["🎨", "🌈", "🌸"] },
+                { name: "Ugadi", date: "2026-03-19", theme: "spring", icons: ["🌼", "🌿", "✨"] },
+                { name: "Eid al-Fitr", date: "2026-03-21", theme: "eid", icons: ["🌙", "⭐", "✨"] },
+                { name: "Rama Navami", date: "2026-03-26", theme: "spring", icons: ["🪷", "🌼", "✨"] },
+                { name: "Mahavir Jayanti", date: "2026-03-31", theme: "spring", icons: ["🪷", "✨", "🌼"] },
+                { name: "Good Friday", date: "2026-04-03", theme: "winter", icons: ["🕊️", "🌼", "✨"] },
+                { name: "Buddha Purnima", date: "2026-05-01", theme: "spring", icons: ["🪷", "✨", "🌼"] },
+                { name: "Eid al-Adha", date: "2026-05-28", theme: "eid", icons: ["🌙", "⭐", "✨"] },
+                { name: "Onam", date: "2026-08-26", theme: "spring", icons: ["🌼", "🌿", "✨"] },
+                { name: "Raksha Bandhan", date: "2026-08-28", theme: "spring", icons: ["🌸", "🎁", "✨"] },
+                { name: "Janmashtami", date: "2026-09-04", theme: "spring", icons: ["🪷", "🦚", "✨"] },
+                { name: "Ganesh Chaturthi", date: "2026-09-14", theme: "spring", icons: ["🪷", "🌼", "✨"] },
+                { name: "Navratri", date: "2026-10-11", theme: "celebration", icons: ["🌼", "✨", "🎉"] },
+                { name: "Dussehra", date: "2026-10-20", theme: "celebration", icons: ["🎉", "🌼", "✨"] },
+                { name: "Diwali", date: "2026-11-08", theme: "lights", icons: ["🪔", "✨", "🎆"] },
+                { name: "Chhath Puja", date: "2026-11-15", theme: "lights", icons: ["🌅", "🪔", "✨"] },
+                { name: "Guru Nanak Jayanti", date: "2026-11-24", theme: "spring", icons: ["🌼", "✨", "🪔"] }
+            ]
+        };
+
+        function getIndiaDateString(date) {
+            const parts = new Intl.DateTimeFormat("en-CA", {
+                year: "numeric",
+                month: "2-digit",
+                day: "2-digit",
+                timeZone: "Asia/Kolkata"
+            }).formatToParts(date);
+            const values = {};
+            parts.forEach(part => {
+                if (part.type !== "literal") values[part.type] = part.value;
+            });
+            return `${values.year}-${values.month}-${values.day}`;
+        }
+
+        function shiftFestivalDate(dateString, days) {
+            const date = new Date(`${dateString}T00:00:00Z`);
+            date.setUTCDate(date.getUTCDate() + days);
+            return date.toISOString().slice(0, 10);
+        }
+
+        function getActiveFestival(today = getIndiaDateString(new Date())) {
+            const year = Number(today.slice(0, 4));
+            const candidates = [];
+            [year, year + 1].forEach(festivalYear => {
+                FESTIVAL_FIXED_DATES.forEach(festival => {
+                    candidates.push({
+                        ...festival,
+                        date: `${festivalYear}-${String(festival.month).padStart(2, "0")}-${String(festival.day).padStart(2, "0")}`
+                    });
+                });
+            });
+            candidates.push(...(FESTIVAL_MOVABLE_DATES[year] || []));
+            return candidates
+                .filter(festival => today >= shiftFestivalDate(festival.date, -FESTIVAL_LEAD_DAYS) && today <= festival.date)
+                .sort((a, b) => a.date.localeCompare(b.date))[0] || null;
+        }
+
+        function showFestivalDecoration(festival) {
+            const banner = document.createElement("div");
+            banner.className = "festival-banner";
+            banner.dataset.theme = festival.theme;
+            banner.dataset.festivalName = festival.name;
+            banner.dataset.festivalDate = festival.date;
+            banner.setAttribute("role", "status");
+            const bannerText = document.createElement("span");
+            bannerText.className = "festival-banner-text";
+            bannerText.textContent = festival.name === "Christmas"
+                ? "🎄 New India Traders की तरफ़ से Merry Christmas! 🎅✨"
+                : `${festival.icons[0]} ${festival.name} की हार्दिक शुभकामनाएँ — New India Traders ${festival.icons[0]}`;
+            banner.appendChild(bannerText);
+            document.body.insertBefore(banner, document.body.firstChild);
+
+            for (let i = 0; i < 24; i++) {
+                const decoration = document.createElement("div");
+                decoration.className = "festival-decoration";
+                decoration.setAttribute("aria-hidden", "true");
+                decoration.textContent = festival.icons[i % festival.icons.length];
+                decoration.style.left = Math.random() * 100 + "vw";
+                decoration.style.animationDuration = (Math.random() * 6 + 7) + "s";
+                decoration.style.animationDelay = (Math.random() * 8) + "s";
+                decoration.style.fontSize = (Math.random() * 12 + 14) + "px";
+                document.body.appendChild(decoration);
+            }
+        }
+
+        function updateFestivalDecoration() {
+            const festival = getActiveFestival();
+            const banner = document.querySelector(".festival-banner");
+            if (banner && festival
+                && banner.dataset.festivalName === festival.name
+                && banner.dataset.festivalDate === festival.date) return;
+
+            document.querySelectorAll(".festival-banner, .festival-decoration").forEach(element => element.remove());
+            if (festival) showFestivalDecoration(festival);
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            updateFestivalDecoration();
+            window.setInterval(updateFestivalDecoration, 60 * 1000);
+        });
+    </script>
+</body>
+</html>

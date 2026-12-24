@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Global & Indian Steel Brands Catalog - New India Traders</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background-color: #eaeded; color: #0f1111; }
+    header { background-color: #131921; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    header h1 { margin: 0; font-size: 20px; color: #febd69; }
+    .back-btn { background: #febd69; color: #111; padding: 8px 14px; text-decoration: none; border-radius: 4px; font-weight: bold; font-size: 14px; }
+    .filter-bar { background: #232f3e; padding: 10px 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .filter-bar button { background: #37475a; color: white; border: none; padding: 7px 14px; border-radius: 4px; cursor: pointer; font-size: 13px; }
+    .filter-bar button.active, .filter-bar button:hover { background: #febd69; color: #111; font-weight: bold; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; padding: 20px; max-width: 1300px; margin: auto; }
+    .card { background: white; border-radius: 6px; padding: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex; flex-direction: column; justify-content: space-between; }
+    .card img { width: 100%; height: 190px; object-fit: cover; border-radius: 4px; border: 1px solid #eee; background: #f9f9f9; }
+    .brand-badge { display: inline-block; background: #e7f4f5; color: #007185; font-size: 11px; font-weight: bold; padding: 3px 8px; border-radius: 3px; margin-top: 8px; width: fit-content; }
+    .card h3 { margin: 8px 0 6px; font-size: 16px; color: #0f1111; }
+    .specs { font-size: 12.5px; color: #565959; line-height: 1.5; margin-bottom: 12px; }
+    .specs strong { color: #111; }
+    .wa-btn { display: block; text-align: center; background: #ffd814; border: 1px solid #fcd200; color: #0f1111; padding: 9px; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 13px; }
+    .wa-btn:hover { background: #f7ca00; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>NEW INDIA TRADERS — Global & Indian Steel Brands</h1>
+  <a href="index.html" class="back-btn">← Main Store Par Wapas Jayein</a>
+</header>
+
+<div class="filter-bar">
+  <button class="active" onclick="filterBrand('all', this)">Sabhi Brands</button>
+  <button onclick="filterBrand('Jindal', this)">Jindal Stainless (JSL)</button>
+  <button onclick="filterBrand('Indian', this)">SAIL / Rimjhim / Viraj / Shah</button>
+  <button onclick="filterBrand('Global', this)">Global (Outokumpu / Posco / Nippon / Acerinox)</button>
+</div>
+
+<div class="grid" id="brandGrid"></div>
+
+<script>
+  // Note: Apne folder ke 'images/' mein in naam se photos rakh sakte hain
+  const brandCatalog = [
+    {
+      brand: "Jindal Stainless (JSL)",
+      category: "Jindal",
+      title: "Jindal SS Sheet (Normal 2B Finish)",
+      img: "images/visiting-card-sheet-stack.png",
+      specs: "<strong>Grades:</strong> 202, 304, 304L, 316, 316L<br><strong>Gauge / MM:</strong> 10G se 26G (0.4mm - 3.0mm)<br><strong>Standard Sizes:</strong> 4x8 ft, 4x10 ft, 5x10 ft, Custom"
+    },
+    {
+      brand: "Jindal Stainless (JSL)",
+      category: "Jindal",
+      title: "Jindal SS Sheet (PVC Finish)",
+      img: "images/visiting-card-pvc-sheet.png",
+      specs: "<strong>Grades:</strong> 202, 304, 304L, 316, 316L<br><strong>Gauge / MM:</strong> 10G se 26G (0.4mm - 3.0mm)<br><strong>Standard Sizes:</strong> 4x8 ft, 4x10 ft, 5x10 ft, Custom"
+    },
+    {
+      brand: "Jindal Stainless (JSL)",
+      category: "Jindal",
+      title: "Jindal SS Pipes (Round & Square)",
+      img: "images/ss-pipe.png",
+      specs: "<strong>Grades:</strong> 202, 304, 316<br><strong>Inchi / OD:</strong> 1/2 inchi se 12 inchi tak<br><strong>Gauge / MM:</strong> 14G, 16G, 18G, 20G (1.0mm - 3.0mm)"
+    },
+    {
+      brand: "Jindal Stainless (JSL)",
+      category: "Jindal",
+      title: "Jindal SS Coil (PVC Finish)",
+      img: "images/visiting-card-coil.png",
+      specs: "<strong>Finish:</strong> PVC protective film<br><strong>Grades / Width / Thickness:</strong> Stock se confirm karein"
+    },
+    {
+      brand: "SAIL (Steel Authority of India)",
+      category: "Indian",
+      title: "SAIL Salem Stainless Sheets & Plates",
+      img: "images/ss-plate.webp",
+      specs: "<strong>Grades:</strong> 304, 304L, 316, 409, 430<br><strong>Thickness (MM):</strong> 1.0mm se 50mm Heavy Plates<br><strong>Sizes:</strong> 4x8 ft, 5x10 ft, Custom Cut"
+    },
+    {
+      brand: "SAIL (Steel Authority of India)",
+      category: "Indian",
+      title: "SAIL SS Coil (PVC Finish)",
+      img: "images/visiting-card-coil.png",
+      specs: "<strong>Finish:</strong> PVC protective film<br><strong>Grades / Width / Thickness:</strong> Stock se confirm karein"
+    },
+    {
+      brand: "Rimjhim Ispat",
+      category: "Indian",
+      title: "Rimjhim SS Coils, Rods & Flats",
+      img: "images/ss-coil.jpg",
+      specs: "<strong>Grades:</strong> 201, 202, 304<br><strong>Gauge / MM:</strong> 0.3mm se 12mm | Rod: 6mm - 100mm<br><strong>Sizes:</strong> 2x2 ft, 4x8 ft, Slit Coils"
+    },
+    {
+      brand: "Rimjhim Ispat",
+      category: "Indian",
+      title: "Rimjhim SS Coil (PVC Finish)",
+      img: "images/visiting-card-coil.png",
+      specs: "<strong>Finish:</strong> PVC protective film<br><strong>Grades / Width / Thickness:</strong> Stock se confirm karein"
+    },
+    {
+      brand: "Viraj Profiles",
+      category: "Indian",
+      title: "Viraj SS Angles, Patti & Bright Bars",
+      img: "images/ss-angle.jpg",
+      specs: "<strong>Grades:</strong> 202, 304, 316<br><strong>Inchi / MM:</strong> 3/4 inchi se 4 inchi (20x20mm - 100x100mm)<br><strong>Thickness:</strong> 3mm se 12mm"
+    },
+    {
+      brand: "Viraj Profiles",
+      category: "Indian",
+      title: "Viraj SS Coil (PVC Finish)",
+      img: "images/visiting-card-coil.png",
+      specs: "<strong>Finish:</strong> PVC protective film<br><strong>Grades / Width / Thickness:</strong> Stock se confirm karein"
+    },
+    {
+      brand: "Outokumpu (Finland - Europe)",
+      category: "Global",
+      title: "Outokumpu High-Grade Industrial Steel",
+      img: "images/ss-plate.webp",
+      specs: "<strong>Grades:</strong> 304L, 316L, Duplex 2205<br><strong>Thickness (MM):</strong> 1.5mm se 40mm<br><strong>Sizes:</strong> 4x8 ft, 5x10 ft, 2x2 ft"
+    },
+    {
+      brand: "Outokumpu (Finland - Europe)",
+      category: "Global",
+      title: "Outokumpu SS Coil (PVC Finish)",
+      img: "images/visiting-card-coil.png",
+      specs: "<strong>Finish:</strong> PVC protective film<br><strong>Grades / Width / Thickness:</strong> Stock se confirm karein"
+    },
+    {
+      brand: "POSCO (South Korea)",
+      category: "Global",
+      title: "POSCO Mirror & Hairline Finish Sheets",
+      img: "images/visiting-card-sheet-stack.png",
+      specs: "<strong>Grades:</strong> 304, 316, 430<br><strong>Gauge / MM:</strong> 16G, 18G, 20G, 22G (0.6mm - 1.5mm)<br><strong>Sizes:</strong> 4x8 ft, 4x10 ft"
+    },
+    {
+      brand: "POSCO (South Korea)",
+      category: "Global",
+      title: "POSCO SS Coil (PVC Finish)",
+      img: "images/visiting-card-coil.png",
+      specs: "<strong>Finish:</strong> PVC protective film<br><strong>Grades / Width / Thickness:</strong> Stock se confirm karein"
+    },
+    {
+      brand: "Nippon Steel (Japan) & Acerinox (Spain)",
+      category: "Global",
+      title: "Nippon / Acerinox Precision Sheets & Coils",
+      img: "images/ss-coil.jpg",
+      specs: "<strong>Grades:</strong> 304, 316L, 310S (Heat Resistant)<br><strong>Gauge / MM:</strong> 0.5mm se 25mm<br><strong>Sizes:</strong> 4x8 ft, 2x2 ft, Custom"
+    },
+    {
+      brand: "Nippon Steel (Japan)",
+      category: "Global",
+      title: "Nippon Steel SS Coil (PVC Finish)",
+      img: "images/visiting-card-coil.png",
+      specs: "<strong>Finish:</strong> PVC protective film<br><strong>Grades / Width / Thickness:</strong> Stock se confirm karein"
+    },
+    {
+      brand: "Acerinox (Spain)",
+      category: "Global",
+      title: "Acerinox SS Coil (PVC Finish)",
+      img: "images/visiting-card-coil.png",
+      specs: "<strong>Finish:</strong> PVC protective film<br><strong>Grades / Width / Thickness:</strong> Stock se confirm karein"
+    }
+  ];
+
+  function renderBrands(cat = 'all') {
+    const grid = document.getElementById('brandGrid');
+    const items = cat === 'all' ? brandCatalog : brandCatalog.filter(b => b.category === cat);
+    grid.innerHTML = items.map(item => `
+      <div class="card">
+        <div>
+          <img src="${item.img}" alt="${item.title}" onerror="this.onerror=null;this.src='https://placehold.co/600x400?text=${encodeURIComponent(item.brand)}'">
+          <span class="brand-badge">${item.brand}</span>
+          <h3>${item.title}</h3>
+          <div class="specs">${item.specs}</div>
+        </div>
+        <a class="wa-btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/919250259811?text=${encodeURIComponent('Namaste Bablu ji, mujhe ' + item.brand + ' (' + item.title + ') ka live rate aur stock janna hai.')}">
+          Live Rate & Order (WhatsApp)
+        </a>
+      </div>
+    `).join('');
+  }
+
+  function filterBrand(cat, btn) {
+    document.querySelectorAll('.filter-bar button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderBrands(cat);
+  }
+
+  renderBrands();
+</script>
+</body>
+</html>
