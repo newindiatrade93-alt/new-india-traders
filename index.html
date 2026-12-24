@@ -340,18 +340,20 @@
     <!-- Human-like Chat Box -->
     <div class="chat-box" id="aiChatBox">
         <div class="chat-head">
-            <span class="chat-head-title">ChatGPT Assistant <small>AI knowledge, voice & live references</small></span>
+            <span class="chat-head-title">Steel & Product Assistant <small>Steel guidance, sizes, grades & store products</small></span>
             <div class="chat-head-actions">
                 <button type="button" onclick="clearChat()" title="Clear chat" aria-label="Clear chat"><i class="fas fa-trash-can"></i></button>
                 <button type="button" onclick="toggleChat()" title="Close chat" aria-label="Close chat">&times;</button>
             </div>
         </div>
         <div class="chat-body" id="chatBody">
-            <div class="msg bot" id="chatWelcomeMessage">Namaste! मैं ChatGPT-style assistant हूँ। आप general knowledge, steel grades, product rates या technical questions पूछ सकते हैं।</div>
+            <div class="msg bot" id="chatWelcomeMessage">नमस्ते! आप steel grades, gauge-to-mm, sizes, finishes, applications और हमारे products के बारे में पूछ सकते हैं। Store rate और availability order से पहले confirm होती है।</div>
         </div>
         <div class="chat-suggestions" aria-label="Suggested questions">
             <button type="button" onclick="askSuggestion('304 और 316 steel में क्या फर्क है?')">304 vs 316</button>
             <button type="button" onclick="askSuggestion('Grade 202 sheet की information दें')">202 sheet</button>
+            <button type="button" onclick="askSuggestion('18 gauge कितने mm होता है?')">Gauge to mm</button>
+            <button type="button" onclick="askSuggestion('1.5 mm sheet कितने gauge की होती है?')">mm to gauge</button>
             <button type="button" onclick="askSuggestion('भारत में stainless steel sheet की cutting के लिए options बताएं')">Cutting options</button>
             <button type="button" onclick="askSuggestion('Merry Christmas wish करें')">Merry Christmas</button>
         </div>
@@ -421,11 +423,13 @@
                 return `- ${product.name}; category: ${product.cat}; grade: ${product.grade}; rate: ${rate}; details: ${product.desc}`;
             }).join('\n');
 
-            return `You are the sales assistant for New India Traders in Bawana, Delhi.
-Answer the customer's question helpfully in the language they used. Use the catalog below as the only source for store products, prices, stock, and services. Never invent or change a price, grade, dimension, stock status, delivery promise, or product specification. If information is missing, say it must be confirmed with the store at 9250259811. Listed rates are indicative supplied-list rates, not guaranteed final quotes. Prices are per kg unless the catalog says otherwise.
+            return `You are the steel and sales assistant for New India Traders in Bawana, Delhi.
+Answer in the language and style the customer used, including Hindi, English, or Hinglish. Handle steel questions broadly and practically: stainless and carbon steel basics, grades and common equivalents, chemistry, corrosion, thickness, gauge, mm/inch conversions, sheet/plate/coil/pipe/bar profiles, finishes, fabrication, welding, cutting, weight estimates, standards, and selection trade-offs. Explain assumptions and show calculation steps when useful.
+Separate general technical guidance from New India Traders' verified catalog information. The catalog below is the ONLY source for this store's products, brands, prices, stock, and services. Never invent or change a store price, stocked brand, grade, dimension, stock status, delivery promise, certification, warranty, or product specification. If the catalog does not say, clearly say it needs confirmation at 9250259811; do not imply that a product is available. Listed rates are indicative supplied-list rates, not guaranteed final quotes. Prices are per kg unless the catalog says otherwise.
+For gauge-to-thickness answers, gauge is not universal: identify the material and gauge standard if known. If the customer does not specify a standard, label any conversion as approximate and name the assumed common steel sheet gauge chart; do not present gauge as an exact or universal conversion. Distinguish thickness from width/length, and distinguish finish (such as 2B) from grade. Do not equate stainless grades with one another or promise rust-proof performance. Ask for the application/environment and governing standard before making a material recommendation. For weight estimates, state the assumed density, dimensions, and formula; make clear the result is an estimate and ask for exact dimensions/material when missing. Do not give safety-critical engineering approval.
 ${getFestivalGreetingInstruction()}
 
-General stainless-steel guidance: stainless steel is an iron-based alloy whose corrosion resistance comes primarily from chromium; resistance depends on the exact composition, finish, fabrication, and service environment. Grade 304 is a common general-purpose grade. Grade 316/316L is often selected for environments needing increased corrosion resistance, including many chloride-exposed applications, but suitability must be checked against the actual environment and specification. Grade 316L is a lower-carbon variant of 316. Grade 202 may be a lower-cost option in some applications, but it is not a universal substitute for 304 or 316. A 2B label describes a finish, while PVC is protective film; neither identifies the steel grade. Do not promise performance or recommend a grade without asking about the application and confirming material specifications.
+General stainless-steel guidance: stainless steel is an iron-based alloy whose corrosion resistance comes primarily from chromium; resistance depends on exact composition, finish, fabrication, and service environment. Grade 304 is a common general-purpose grade. Grade 316/316L is often selected for environments needing increased corrosion resistance, including many chloride-exposed applications, but suitability must be checked against the actual environment and specification. Grade 316L is a lower-carbon variant of 316. Grade 202 may be a lower-cost option in some applications, but it is not a universal substitute for 304 or 316. A 2B label describes a finish, while PVC is protective film; neither identifies the steel grade.
 
 Store contact: 9250259811. Address: Shop No.-1, Firni Road, Near Petrol Pump, Pooth Khurd, Bawana, Delhi-110039.
 Store catalog:
@@ -818,7 +822,7 @@ Customer question: ${userMessage}`;
                     const response = await fetch(WORKER_URL, {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ prompt: spokenText })
+                        body: JSON.stringify({ prompt: buildAssistantPrompt(spokenText) })
                     });
                     if (!response.ok) throw new Error(`Chat request failed: ${response.status}`);
 
@@ -940,6 +944,18 @@ Customer question: ${userMessage}`;
                 "bawana", "delhi", "rate", "price", "quote", "delivery", "payment", "cod",
                 "शीट", "कॉइल", "कॉयल", "पाइप", "प्लेट", "रॉड", "एंगल", "कटिंग",
                 "स्टील", "रेट", "दाम", "भाव", "डिलीवरी", "पेमेंट", "बवाना"
+            ]);
+        }
+
+        function isSteelTechnicalQuery(text) {
+            const normalizedText = text.toLowerCase();
+            return /\b\d{1,2}\s*(?:gauge|gage|ga|g)\b/i.test(normalizedText) ||
+                /\b\d+(?:\.\d+)?\s*mm\b/i.test(normalizedText) ||
+                containsAny(normalizedText, [
+                "gauge", "gage", "thickness", "millimeter", "millimetre", " mm", "inch", "inches",
+                "weight", "density", "weld", "welding", "corrosion", "rust", "finish", "aisi",
+                "astm", "en 100", "is 6911", "hardness", "tensile", "yield", "chemical composition",
+                "गेज", "मोटाई", "मिलीमीटर", "इंच", "वजन", "जंग", "वेल्डिंग", "फिनिश"
             ]);
         }
 
@@ -1084,10 +1100,10 @@ ${question}`;
                     const content = turn.parts.map(part => part.text).join(" ");
                     return `${speaker}: ${content}`;
                 }).join("\n");
-                const storeQuery = isStoreQuery(text);
+                const storeQuery = isStoreQuery(text) || isSteelTechnicalQuery(text);
                 if (!storeQuery) sources = await getLiveKnowledgeSources(text, controller.signal);
                 if (requestId !== chatRequestId) return;
-                                const prompt = storeQuery
+                const prompt = storeQuery
                     ? buildAssistantPrompt(conversation)
                     : buildKnowledgePrompt(conversation, sources);
                 const response = await fetch(WORKER_URL, {
@@ -1100,7 +1116,7 @@ ${question}`;
 
                 const data = await response.json();
                 if (requestId !== chatRequestId) return;
-                reply = data.choices?.[0]?.message?.content;
+                reply = data.reply || data.choices?.[0]?.message?.content;
                 const workerErrorPatterns = [
                     'models/gemini-2.5-flash',
                     'models/gemini-3.5-flash',
@@ -1273,14 +1289,99 @@ ${question}`;
         function getLocalAssistantReply(message) {
             const text = message.toLowerCase().trim();
             updateSalesLead(text);
+            const isPriceQuestion = containsAny(text, ["rate", "price", "cost", "how much", "कितना", "कितनी", "रेट", "भाव", "दाम", "कीमत"]);
 
             if (containsAny(text, ["merry christmas", "christmas wish", "क्रिसमस", "christmas"])) {
                 return getAIMerryChristmasGreeting();
             }
 
+            const gaugeMatch = text.match(/\b(\d{1,2})\s*(?:(?:gauge|gage|ga|g)\b|गेज)/i);
+            const mmMatch = text.match(/\b(\d+(?:\.\d+)?)\s*mm\b/i);
+            const commonSteelGaugeMm = {
+                10: 3.416, 11: 3.038, 12: 2.657, 13: 2.282, 14: 1.897,
+                15: 1.709, 16: 1.519, 17: 1.367, 18: 1.214, 19: 1.067,
+                20: 0.912, 21: 0.838, 22: 0.759, 23: 0.683, 24: 0.607,
+                25: 0.531, 26: 0.455, 27: 0.417, 28: 0.376, 29: 0.343, 30: 0.305
+            };
+
+            if (gaugeMatch) {
+                const gauge = Number(gaugeMatch[1]);
+                const thickness = commonSteelGaugeMm[gauge];
+                return thickness
+                    ? `${gauge} gauge लगभग ${thickness} mm होता है (common steel sheet gauge chart के अनुसार)। यह approximate conversion है—stainless/material और लागू gauge standard के अनुसार nominal thickness अलग हो सकती है। खरीदने से पहले mm thickness और tolerance supplier से confirm करें।`
+                    : `Gauge का mm में conversion material और standard पर निर्भर करता है। इस assistant के common steel sheet chart में gauge ${gauge} शामिल नहीं है। कृपया material (जैसे stainless या carbon steel) और लागू standard बताएं, या exact mm thickness confirm करें।`;
+            }
+            if (mmMatch && containsAny(text, ["gauge", "gage", "गेज"])) {
+                const requestedMm = Number(mmMatch[1]);
+                const nearestGauge = Object.entries(commonSteelGaugeMm)
+                    .map(([gauge, thickness]) => ({ gauge, thickness, difference: Math.abs(thickness - requestedMm) }))
+                    .sort((a, b) => a.difference - b.difference)[0];
+                if (nearestGauge.difference > 0.1) {
+                    return `${requestedMm} mm इस common steel sheet gauge chart की किसी thickness से पर्याप्त रूप से match नहीं करता। Gauge chart standard/material के अनुसार बदलता है; exact mm thickness और tolerance इस्तेमाल करें या material standard बताएं।`;
+                }
+                return `${requestedMm} mm लगभग ${nearestGauge.gauge} gauge के सबसे करीब है (common steel sheet gauge chart; chart value ${nearestGauge.thickness} mm)। यह exact conversion नहीं है—material और standard के अनुसार अंतर हो सकता है। Order से पहले required mm tolerance confirm करें।`;
+            }
+
+            if (isPriceQuestion) {
+                if (salesLead.productId) {
+                    const product = products.find(item => item.id === salesLead.productId);
+                    if (product && product.price != null) {
+                        const gradeNote = product.grade === "Grade to confirm"
+                            ? " इस catalog entry में grade specified नहीं है।"
+                            : "";
+                        const brandNote = containsAny(text, ["jindal", "जिंदल", "sail", "rimjhim", "viraj", "posco", "brand", "make"])
+                            ? " यह catalog rate किसी specific brand की पुष्टि नहीं करता।"
+                            : "";
+                        return `${product.name} का supplied list rate ${formatINR(product.price)} per ${product.unit} है।${gradeNote}${brandNote} Final rate, exact specification और availability store से confirm करें।`;
+                    }
+                    if (product) {
+                        return `${product.name} quote-only है; catalog में rate नहीं दिया गया। Brand, exact size और quantity सहित 9250259811 पर current quote confirm करें।`;
+                    }
+                }
+                if (salesLead.category === "Coil" && salesLead.grade === "304") {
+                    return "Supplied list में Grade 304 coil के rates 1500H के लिए ₹236/kg और 1250H के लिए ₹230/kg हैं। ये brand-specific या guaranteed final rates नहीं हैं; width, thickness, availability और final quote confirm करें।";
+                }
+                return "इस exact brand/grade/size का rate catalog से verify नहीं हो रहा है। कृपया product, grade, thickness, size और quantity बताएं या 9250259811 पर current quote confirm करें।";
+            }
+
+            if (containsAny(text, ["posco", "outokumpu", "nippon", "acerinox", "thyssenkrupp", "baosteel", "sail", "rimjhim", "viraj", "shah alloys", "hisar", "brand", "brands", "जिंदल", "jindal"])) {
+                return "इस website के product catalog में हर brand या उसकी availability की पूरी जानकारी नहीं दी गई है। मैं stock, brand, certification या quality guarantee का दावा नहीं करूँगा। जिस brand/grade/size की जरूरत है, वह बताएं या 9250259811 पर store से confirm करें।";
+            }
+
+            if (containsAny(text, ["difference", "compare", "versus", " vs ", "फर्क", "अंतर"]) &&
+                containsAny(text, ["202", "304", "316", "stainless", "स्टील", "steel", "grade"])) {
+                return "सामान्य रूप से 304 एक widely used stainless grade है; 316/316L में molybdenum होता है और कुछ chloride वाले वातावरण में बेहतर corrosion resistance दे सकता है। 202 की alloy composition अलग होती है और इसे 304/316 का सीधा substitute नहीं मानना चाहिए। सही चयन exact environment, fabrication और required standard पर निर्भर है—आपका application क्या है?";
+            }
+
+            if (containsAny(text, ["pvc"]) && containsAny(text, ["diff", "difference", "vs", "फर्क", "क्या", "kya", "info", "जानकारी"])) {
+                return "PVC-finish sheet पर एक removable protective film होती है, जो handling/fabrication के दौरान surface को scratches से बचाने में मदद करती है। PVC film steel grade नहीं बताती। इस catalog में PVC-finish sheet entry है; grade और exact specification store से confirm करें।";
+            }
+
+            const asksForDetails = containsAny(text, ["info", "information", "about", "detail", "details", "jankari", "जानकारी", "विस्तार", "kya", "kiya", "क्या", "what is", "use", "fayda"]);
+            if (asksForDetails) {
+                if (containsAny(text, ["sheet", "शीट", "पतरा"])) {
+                    return "SS sheet एक flat rolled product है; खरीदते समय grade, actual thickness (mm), width × length, finish और tolerance specify करें। इस catalog में 4×8 ft 2B तथा PVC-finish sheet entries हैं, लेकिन कुछ entries का grade/thickness confirm करना जरूरी है। आप कौन-सा grade और size देख रहे हैं?";
+                }
+                if (containsAny(text, ["coil", "कॉइल", "कॉयल"])) {
+                    return "Steel coil एक continuous rolled strip होती है। Specification में grade, thickness, width, finish, coil ID/OD और weight शामिल हो सकते हैं। इस catalog में 304 coils की 1250H और 1500H entries तथा 202 coil की quote-only entry है; current availability/thickness confirm करें। आपको कौन-सी width और thickness चाहिए?";
+                }
+                if (containsAny(text, ["pipe", "tube", "पाइप"])) {
+                    return "Pipe/tube चुनते समय material grade, round/square/rectangular profile, OD या side dimensions, wall thickness, length, finish और applicable standard बताएं। इस store catalog में SS round और square pipe entry है, पर exact grade और dimensions confirm करने होंगे।";
+                }
+                if (containsAny(text, ["plate", "प्लेट"])) {
+                    return "Plate की specification में grade, thickness, width × length, finish, tolerance और applicable standard शामिल करें। इस catalog में SS plate listed है, लेकिन grade और thickness order से पहले confirm करनी होगी; cutting के लिए drawing भी साझा करें।";
+                }
+                if (containsAny(text, ["rod", "bar", "रॉड"])) {
+                    return "Solid bar/rod के लिए grade, round/square/hex profile, diameter या across-flats size, length, finish और tolerance बताएं। इस catalog में 304G rod listed है; बाकी sizes और availability store से confirm करें।";
+                }
+                if (containsAny(text, ["angle", "एंगल"])) {
+                    return "Angle की specification में grade, दोनों leg dimensions, thickness, length, finish और tolerance बताएं। इस catalog में 304G angle listed है; exact size और availability 9250259811 पर confirm करें।";
+                }
+            }
+
             // 1. Brand catalog photos
             if (containsAny(text, ["pic", "pics", "photo", "photos", "image", "images", "dikhao", "dekhna", "catalog", "catalogue", "gallery"])) {
-                return `Sabhi Indian aur International brands (Jindal, SAIL, Rimjhim, Viraj, POSCO, Outokumpu, Nippon, Acerinox) ki steel photos, grades, gauge, mm, inchi aur 4x8 / 2x2 sizes dekhne ke liye humare Brand Catalog page par jayein: 👉 <a href="brands-catalog.html" target="_blank" style="color:#007185; font-weight:bold; text-decoration:underline;">Yahan Click Karke Sabhi Brands Ki Photos Dekhein</a>. Exact rate aur Jindal ke best deals ke liye humare owner Bablu Gupta ji se 9250259811 par baat karein.`;
+                return `Website ke Brand Catalog page par listed photos aur details dekhein: 👉 <a href="brands-catalog.html" target="_blank" style="color:#007185; font-weight:bold; text-decoration:underline;">Brand Catalog kholen</a>. Photos stock, grade ya specification ki guarantee nahi hain; order se pehle 9250259811 par confirm karein.`;
             }
 
             // 2. International steel brands
@@ -1305,7 +1406,7 @@ ${question}`;
 
             // 2. Grade 202 vs 304 vs 316 Information & Difference
             if (containsAny(text, ["202", "304", "316", "grade"]) && containsAny(text, ["diff", "deff", "farq", "fark", "antar", "better", "accha", "vs", "info", "information", "detail", "kya"])) {
-                return "Grade 202 budget-friendly hota hai aur indoor furniture ya normal fabrication ke liye best hai. Grade 304 mein nickel zyada hota hai, isliye isme jung (rust) nahi lagta aur yeh commercial kitchen, chemical aur outdoor kaam ke liye sabse zyada chalta hai. Grade 316 heavy chemical aur marine use ke liye hota hai. Aapko kis grade mein material chahiye?";
+                return "Grade 304 एक common general-purpose stainless grade है। Grade 316/316L में molybdenum होता है और कुछ chloride वाले वातावरण में बेहतर corrosion resistance दे सकता है; 316L lower-carbon variant है। Grade 202 की composition अलग है और यह 304/316 का universal replacement नहीं है। कोई भी grade rust-proof नहीं होता—सही चयन environment, fabrication और applicable standard पर निर्भर है। आपका application क्या है?";
             }
 
             // 3. SS Coil Information
@@ -1340,7 +1441,7 @@ ${question}`;
 
             // 9. CNC Plasma Cutting & Shearing Service Information
             if (containsAny(text, ["cutting", "plasma", "shearing", "cnc", "कटिंग", "शियरिंग"]) && containsAny(text, ["info", "information", "about", "kya", "kiya", "detail", "details", "jankari", "service", "work"])) {
-                return "New India Traders par hum high-precision CNC Plasma Cutting aur Hydraulic Shearing service dete hain. Isse aap moti SS plates ya sheets ko bina kisi kharab edge ke apne exact design aur size mein katwa sakte hain. Apna drawing ya size WhatsApp (9250259811) par bhej kar turant quote lein.";
+                return "Catalog में CNC Plasma Cutting और Hydraulic Shearing job-work listed है। Final feasibility, material/thickness limits, edge quality, drawing format और charges job के अनुसार confirm होंगे। अपना drawing, material grade, thickness और quantity 9250259811 पर भेजें।";
             }
 
             // 1. Specific Other Brands Info + Jindal Sales Pitch + Owner Contact
@@ -1444,7 +1545,7 @@ ${question}`;
                 return "Grade 202 catalog में economical option के रूप में listed है। सही choice आपके use-case और environment पर depend करेगी—material कहाँ use होगा?";
             }
             if (salesLead.grade === "316" || salesLead.grade === "316L") {
-                return "Grade 316/316L sheet catalog में listed है, लेकिन इसका rate quote पर confirm होगा। अपना application, thickness और quantity बताएं या 9250259811 पर call/WhatsApp करें।";
+                return "Grade 316/316L को कुछ अधिक corrosive या chloride-exposed environments में consider किया जाता है, लेकिन suitability exact chemical exposure, temperature, fabrication और specification पर निर्भर है। Sheet listing का rate quote पर confirm होता है। आपका application और required thickness क्या है?";
             }
 
             if (containsAny(text, ["hello", "hi", "namaste", "नमस्ते", "नमस्कार", "राम राम"])) {
