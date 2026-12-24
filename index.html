@@ -439,6 +439,15 @@
             { id: 12, name: "Stainless Steel Coil - Grade 202", cat: "Coil", grade: "Grade 202", icon: "fa-circle-notch", image: "images/visiting-card-coil.png", imageAlt: "Coil shown on the New India Traders visiting card", price: null, unit: "kg", desc: "Ready stock SS 202 coils with slitting & custom weight options. Contact us for the current rate.", quoteOnly: true }
         ];
 
+        const STAINLESS_SHEET_GAUGE_MM = {
+            14: 2.0,
+            16: 1.6,
+            18: 1.2,
+            20: 1.0,
+            22: 0.8,
+            24: 0.6
+        };
+
         function buildAssistantPrompt(userMessage) {
             const catalog = products.map(product => {
                 const rate = product.price == null
@@ -446,20 +455,25 @@
                     : `${formatINR(product.price)} per ${product.unit} (supplied list rate; confirm before ordering)`;
                 return `- ${product.name}; category: ${product.cat}; grade: ${product.grade}; rate: ${rate}; details: ${product.desc}`;
             }).join('\n');
+            const gaugeChart = Object.entries(STAINLESS_SHEET_GAUGE_MM)
+                .map(([gauge, thickness]) => `${gauge} gauge ≈ ${thickness} mm`)
+                .join("; ");
 
-            return `You are the steel and sales assistant for New India Traders in Bawana, Delhi.
-Answer in the language and style the customer used, including Hindi, English, or Hinglish. Handle steel questions broadly and practically: stainless and carbon steel basics, grades and common equivalents, chemistry, corrosion, thickness, gauge, mm/inch conversions, sheet/plate/coil/pipe/bar profiles, finishes, fabrication, welding, cutting, weight estimates, standards, and selection trade-offs. Explain assumptions and show calculation steps when useful.
+            return `You are a helpful multilingual assistant and the steel/sales assistant for New India Traders.
+Answer in the language and style the customer used, including Hindi, English, or Hinglish. Help with general knowledge, math, business, and technical questions as well as stainless/carbon steel: grades and common equivalents, chemistry, corrosion, thickness, gauge/mm/inch conversions, sheet/plate/coil/pipe/bar profiles, finishes, fabrication, welding, cutting, weight estimates, standards, and selection trade-offs. Show calculations clearly, state assumptions, and distinguish estimates from verified facts. Do not claim to know everything or invent current facts, citations, or capabilities.
 Separate general technical guidance from New India Traders' verified catalog information. The catalog below is the ONLY source for this store's products, brands, prices, stock, and services. Never invent or change a store price, stocked brand, grade, dimension, stock status, delivery promise, certification, warranty, or product specification. If the catalog does not say, clearly say it needs confirmation at 9250259811; do not imply that a product is available. Listed rates are indicative supplied-list rates, not guaranteed final quotes. Prices are per kg unless the catalog says otherwise.
-For gauge-to-thickness answers, gauge is not universal: identify the material and gauge standard if known. If the customer does not specify a standard, label any conversion as approximate and name the assumed common steel sheet gauge chart; do not present gauge as an exact or universal conversion. Distinguish thickness from width/length, and distinguish finish (such as 2B) from grade. Do not equate stainless grades with one another or promise rust-proof performance. Ask for the application/environment and governing standard before making a material recommendation. For weight estimates, state the assumed density, dimensions, and formula; make clear the result is an estimate and ask for exact dimensions/material when missing. Do not give safety-critical engineering approval.
+For gauge-to-thickness answers, gauge is not universal: identify material and standard if known. This commonly used nominal stainless-sheet chart is approximate only: ${gaugeChart}. Different standards, mills, and tolerances may differ; specify actual mm and tolerance for ordering. Never call gauge conversion exact. Distinguish thickness from width/length and finish (such as 2B) from grade. Do not promise rust-proof performance or safety-critical engineering approval.
+General grade guidance (composition ranges are approximate and the governing product standard/MTC controls): 202 is a chromium-manganese austenitic grade, typically about 17-19% Cr, 4-6% Ni and higher Mn (about 7.5-10%); often used for indoor/decorative fabrication where the environment permits, and not a universal substitute for 304/316. 304 is a common chromium-nickel austenitic grade (about 18-20% Cr, 8-10.5% Ni), widely used in general-purpose and food/kitchen equipment subject to sanitation and service requirements. 304L has similar corrosion behavior, typically 8-12% Ni and max 0.03% carbon, and is often preferred for welded fabrications where lower sensitization risk is useful. 316 adds typically 2-3% Mo (about 16-18% Cr, 10-14% Ni) and is often selected for better resistance in some chloride/chemical environments; 316L is the lower-carbon (max 0.03%) variant, often used for welded fabrications. 430 is ferritic chromium stainless (about 16-18% Cr, low nickel), generally magnetic and used in some appliances, trim and indoor applications; it is not interchangeable with austenitic grades. Duplex is a family, not a single composition; common 2205 has roughly 22% Cr, 5% Ni, 3% Mo plus nitrogen and combines austenitic/ferritic structure, used in some demanding process, marine and structural applications; exact grade and service suitability must be confirmed. Give common applications only as guidance, not a guarantee; ask about exposure, temperature, welds, forming and applicable standard before recommending.
+For theoretical flat sheet/plate weight, use kg ≈ length(m) × width(m) × thickness(mm) × 7.93, or length(ft) × width(ft) × thickness(mm) × 0.737, assuming density 7,930 kg/m³. This is a nominal estimate, not guaranteed exact delivered weight; actual alloy density, dimensional tolerances, surface film and fabrication affect it. If dimensions/units/thickness are incomplete, ask rather than guess. Estimate material cost only when the matching catalog product, grade/specification and list rate are explicitly known; cost estimate = estimated kg × supplied list rate/kg, label it indicative, and never invent a quote.
+Brands such as Jindal Stainless/JSL (India), SAIL (India), Rimjhim (India), Viraj (India), POSCO (South Korea), Outokumpu (Finland), Nippon Steel (Japan) and Acerinox (Spain) may be discussed as general industry information. Mentioning a brand is not evidence that New India Traders stocks it, is an authorized dealer, or can supply a specific certified product.
 ${getFestivalGreetingInstruction()}
 
-General stainless-steel guidance: stainless steel is an iron-based alloy whose corrosion resistance comes primarily from chromium; resistance depends on exact composition, finish, fabrication, and service environment. Grade 304 is a common general-purpose grade. Grade 316/316L is often selected for environments needing increased corrosion resistance, including many chloride-exposed applications, but suitability must be checked against the actual environment and specification. Grade 316L is a lower-carbon variant of 316. Grade 202 may be a lower-cost option in some applications, but it is not a universal substitute for 304 or 316. A 2B label describes a finish, while PVC is protective film; neither identifies the steel grade.
-
-Store contact: 9250259811. Address: Shop No.-1, Firni Road, Near Petrol Pump, Pooth Khurd, Bawana, Delhi-110039.
+Store: New India Traders; Proprietor: Bablu Gupta; Shop No.-1, Firni Road, Near Petrol Pump, Pooth Khurd, Bawana, Delhi-110039; contact/WhatsApp: 9250259811.
 Store catalog:
 ${catalog}
 
-Customer question: ${userMessage}`;
+Conversation context (oldest first; answer the latest customer turn and use prior turns to resolve references):
+${userMessage}`;
         }
 
         let currentCategory = "All";
@@ -628,6 +642,8 @@ Customer question: ${userMessage}`;
             category: null,
             productId: null,
             grade: null,
+            gauge: null,
+            thicknessMm: null,
             quantity: null,
             dimensions: null,
             application: null
@@ -797,7 +813,7 @@ Customer question: ${userMessage}`;
             isVoiceCallActive = true;
             voiceListening = false;
             voiceProcessing = false;
-            voiceHistory = [];
+            voiceHistory = [...chatHistory];
             document.getElementById('aiVoiceModal').style.display = 'flex';
             document.getElementById('voiceStatus').innerText = "Connected — Priya, Sales Executive";
             setVoiceOrbState('is-speaking');
@@ -837,21 +853,27 @@ Customer question: ${userMessage}`;
                 setVoiceOrbState('is-thinking');
 
                 const spokenText = event.results[0][0].transcript.trim();
+                updateSalesLead(spokenText);
                 document.getElementById('voiceTranscript').textContent = "Aap: " + spokenText + "\n\nAI soch raha hai...";
                 document.getElementById('voiceStatus').innerText = "⏳ Jawab taiyar ho raha hai...";
                 voiceHistory.push({ role: "user", parts: [{ text: spokenText }] });
 
                 let reply;
                 try {
+                    const voiceConversation = voiceHistory.map(turn => {
+                        const speaker = turn.role === "user" ? "Customer" : "Priya";
+                        const content = turn.parts.map(part => part.text).join(" ");
+                        return `${speaker}: ${content}`;
+                    }).join("\n");
                     const response = await fetch(WORKER_URL, {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ prompt: buildAssistantPrompt(spokenText) })
+                        body: JSON.stringify({ prompt: buildAssistantPrompt(voiceConversation) })
                     });
                     if (!response.ok) throw new Error(`Chat request failed: ${response.status}`);
 
                     const data = await response.json();
-                    reply = data.reply || data.choices?.[0]?.message?.content;
+                    reply = data.reply || data.choices?.[0]?.message?.content || data.text;
                     const workerErrorPatterns = [
                         'no longer available',
                         'retired',
@@ -964,9 +986,9 @@ Customer question: ${userMessage}`;
         function isStoreQuery(text) {
             return containsAny(text.toLowerCase(), [
                 "sheet", "coil", "pipe", "plate", "rod", "angle", "cutting", "steel",
-                "stainless", "grade", "202", "304", "316", "shearing", "plasma",
+                "stainless", "grade", "202", "304", "316", "430", "duplex", "2205", "shearing", "plasma",
                 "bawana", "delhi", "rate", "price", "quote", "delivery", "payment", "cod",
-                "शीट", "कॉइल", "कॉयल", "पाइप", "प्लेट", "रॉड", "एंगल", "कटिंग",
+                "स्टेनलेस", "शीट", "कॉइल", "कॉयल", "पाइप", "प्लेट", "रॉड", "एंगल", "कटिंग",
                 "स्टील", "रेट", "दाम", "भाव", "डिलीवरी", "पेमेंट", "बवाना"
             ]);
         }
@@ -1103,6 +1125,7 @@ ${question}`;
             const text = input.value.trim();
             if (!text || sendBtn.disabled) return;
 
+            updateSalesLead(text);
             if (showInChat) appendChatMessage(text, 'user');
             input.value = '';
             sendBtn.disabled = true;
@@ -1140,7 +1163,7 @@ ${question}`;
 
                 const data = await response.json();
                 if (requestId !== chatRequestId) return;
-                reply = data.reply || data.choices?.[0]?.message?.content;
+                reply = data.reply || data.choices?.[0]?.message?.content || data.text;
                 const workerErrorPatterns = [
                     'models/gemini-2.5-flash',
                     'models/gemini-3.5-flash',
@@ -1188,19 +1211,21 @@ ${question}`;
         }
 
         function setAssistantReplyContent(container, text) {
-            const catalogLinkMatch = text.match(/<a\s+href=["']brands-catalog\.html["'][^>]*>([\s\S]*?)<\/a>/i);
-            if (catalogLinkMatch) {
-                container.replaceChildren(document.createTextNode(text.slice(0, catalogLinkMatch.index)));
+            const linkMatch = text.match(/<a\s+href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/i);
+            const isCatalogLink = linkMatch && linkMatch[1] === "brands-catalog.html";
+            const isWhatsAppLink = linkMatch && linkMatch[1].startsWith(`https://wa.me/${OWNER_WHATSAPP}?text=`);
+            if (linkMatch && (isCatalogLink || isWhatsAppLink)) {
+                container.replaceChildren(document.createTextNode(text.slice(0, linkMatch.index)));
                 const catalogLink = document.createElement('a');
-                catalogLink.href = 'brands-catalog.html';
+                catalogLink.href = isCatalogLink ? 'brands-catalog.html' : linkMatch[1];
                 catalogLink.target = '_blank';
                 catalogLink.rel = 'noopener noreferrer';
                 catalogLink.style.color = '#007185';
                 catalogLink.style.fontWeight = 'bold';
                 catalogLink.style.textDecoration = 'underline';
-                catalogLink.textContent = catalogLinkMatch[1];
+                catalogLink.textContent = linkMatch[2];
                 container.appendChild(catalogLink);
-                container.appendChild(document.createTextNode(text.slice(catalogLinkMatch.index + catalogLinkMatch[0].length)));
+                container.appendChild(document.createTextNode(text.slice(linkMatch.index + linkMatch[0].length)));
             } else {
                 container.textContent = text;
             }
@@ -1232,6 +1257,7 @@ ${question}`;
         }
 
         function updateSalesLead(text) {
+            const normalizedText = text.toLowerCase();
             const categories = [
                 { name: "Sheet", terms: ["sheet", "sheets", "शीट", "चादर"] },
                 { name: "Coil", terms: ["coil", "coils", "कॉइल", "कॉयल"] },
@@ -1241,13 +1267,17 @@ ${question}`;
                 { name: "Angle", terms: ["angle", "angles", "एंगल"] },
                 { name: "Cutting", terms: ["cut", "cutting", "shearing", "plasma", "कटिंग"] }
             ];
-            const matchedCategory = categories.find(category => containsAny(text, category.terms));
-            const gradeMatch = text.match(/\b(202|304|316l?|304g)\b/i);
+            const matchedCategory = categories.find(category => containsAny(normalizedText, category.terms));
+            const gradeMatch = normalizedText.match(/\b(202|304l?|316l?|430|2205|304g)\b/i);
+            const gaugeMatch = normalizedText.match(/\b(\d{1,2})\s*(?:gauge|gage|ga|g)\b/i) || normalizedText.match(/(\d{1,2})\s*गेज/i);
+            const thicknessMatch = normalizedText.match(/\b(\d+(?:\.\d+)?)\s*mm\b/i);
 
             if (matchedCategory && matchedCategory.name !== salesLead.category) {
                 salesLead.category = matchedCategory.name;
                 salesLead.productId = null;
                 salesLead.grade = null;
+                salesLead.gauge = null;
+                salesLead.thicknessMm = null;
                 salesLead.quantity = null;
                 salesLead.dimensions = null;
                 salesLead.application = null;
@@ -1257,6 +1287,11 @@ ${question}`;
                 if (salesLead.grade !== grade) salesLead.productId = null;
                 salesLead.grade = grade;
             }
+            if (gaugeMatch) {
+                salesLead.gauge = gaugeMatch[1];
+                salesLead.thicknessMm = STAINLESS_SHEET_GAUGE_MM[Number(gaugeMatch[1])] || null;
+            }
+            if (thicknessMatch) salesLead.thicknessMm = Number(thicknessMatch[1]);
 
             if (salesLead.category) {
                 const grade = salesLead.grade;
@@ -1264,12 +1299,12 @@ ${question}`;
                 if (salesLead.category === "Sheet") {
                     if (grade === "316" || grade === "316L") productId = 3;
                     else if (grade === "202") productId = 2;
-                    else if (containsAny(text, ["pvc"])) productId = 9;
-                    else if (containsAny(text, ["2b"])) productId = 1;
+                    else if (containsAny(normalizedText, ["pvc"])) productId = 9;
+                    else if (containsAny(normalizedText, ["2b"])) productId = 1;
                 } else if (salesLead.category === "Coil") {
                     if (grade === "202") productId = 12;
-                    else if (grade === "304" && containsAny(text, ["1500"])) productId = 4;
-                    else if (grade === "304" && containsAny(text, ["1250"])) productId = 5;
+                    else if (grade === "304" && containsAny(normalizedText, ["1500"])) productId = 4;
+                    else if (grade === "304" && containsAny(normalizedText, ["1250"])) productId = 5;
                 } else if (salesLead.category === "Pipe") {
                     productId = 6;
                 } else if (salesLead.category === "Plate") {
@@ -1284,11 +1319,11 @@ ${question}`;
                 if (productId) salesLead.productId = productId;
             }
 
-            const quantityMatch = text.match(/(\d+(?:\.\d+)?)\s*(kg|kgs|kilograms?|kilo|किलो|tonnes?|tons?|mt|टन|pieces?|pcs|पीस)(?=\s|$|[,.])/i);
+            const quantityMatch = normalizedText.match(/(\d+(?:\.\d+)?)\s*(kg|kgs|kilograms?|kilo|किलो|tonnes?|tons?|mt|टन|pieces?|pcs|पीस)(?=\s|$|[,.])/i);
             if (quantityMatch) salesLead.quantity = `${quantityMatch[1]} ${quantityMatch[2]}`;
-            const dimensionsMatch = text.match(/(\d+(?:\.\d+)?\s*[x×]\s*\d+(?:\.\d+)?(?:\s*(?:ft|feet|mm|cm|inch|in))?|\d+(?:\.\d+)?\s*(?:mm|gauge|g|गेज))/i);
+            const dimensionsMatch = normalizedText.match(/(\d+(?:\.\d+)?\s*(?:ft|feet|m|meters?|cm|mm|in|inch|inches)?\s*(?:x|×|by)\s*\d+(?:\.\d+)?\s*(?:ft|feet|m|meters?|cm|mm|in|inch|inches)?)/i);
             if (dimensionsMatch) salesLead.dimensions = dimensionsMatch[1].trim();
-            if (containsAny(text, ["kitchen", "किचन", "food", "marine", "chemical", "furniture", "फर्नीचर", "fabrication", "फैब्रिकेशन", "construction"])) {
+            if (containsAny(normalizedText, ["kitchen", "किचन", "food", "marine", "chemical", "furniture", "फर्नीचर", "fabrication", "फैब्रिकेशन", "construction"])) {
                 salesLead.application = text;
             }
         }
@@ -1306,14 +1341,71 @@ ${question}`;
                 return "Job location aur expected quantity bata denge?";
             }
             if (!salesLead.quantity) return "Approx kitni quantity chahiye (kg me)?";
-            if (!salesLead.dimensions) return "Thickness aur exact size/finish kya chahiye?";
+            if (!salesLead.dimensions) return "Exact length × width aur units (ft/mm) kya chahiye?";
+            if (!salesLead.thicknessMm) return "Thickness mm ya gauge mein kya chahiye?";
             return "Delivery kis city ya PIN code par chahiye?";
+        }
+
+        function getFlatStockWeightEstimate() {
+            if (!salesLead.dimensions || !salesLead.thicknessMm) return null;
+
+            const size = salesLead.dimensions.match(/^\s*(\d+(?:\.\d+)?)\s*(ft|feet|m|meters?|cm|mm|in|inch|inches)?\s*(?:x|×|by)\s*(\d+(?:\.\d+)?)\s*(ft|feet|m|meters?|cm|mm|in|inch|inches)?/i);
+            if (!size || (!size[2] && !size[4])) return null;
+
+            const toMeters = (value, unit) => {
+                const normalizedUnit = (unit || "").toLowerCase();
+                if (normalizedUnit === "ft" || normalizedUnit === "feet") return Number(value) * 0.3048;
+                if (normalizedUnit === "cm") return Number(value) / 100;
+                if (normalizedUnit === "mm") return Number(value) / 1000;
+                if (normalizedUnit === "in" || normalizedUnit === "inch" || normalizedUnit === "inches") return Number(value) * 0.0254;
+                if (normalizedUnit === "m" || normalizedUnit.startsWith("meter")) return Number(value);
+                return null;
+            };
+            const firstUnit = size[2] || size[4];
+            const secondUnit = size[4] || size[2];
+            const lengthMeters = toMeters(size[1], firstUnit);
+            const widthMeters = toMeters(size[3], secondUnit);
+            if (lengthMeters == null || widthMeters == null || lengthMeters <= 0 || widthMeters <= 0 || salesLead.thicknessMm <= 0) return null;
+
+            const pieceMatch = salesLead.quantity && salesLead.quantity.match(/^(\d+(?:\.\d+)?)\s*(?:pieces?|pcs|पीस)$/i);
+            const pieces = pieceMatch ? Number(pieceMatch[1]) : 1;
+            const perPieceKg = lengthMeters * widthMeters * salesLead.thicknessMm * 7.93;
+            return {
+                perPieceKg,
+                pieces,
+                totalKg: perPieceKg * pieces,
+                thicknessMm: salesLead.thicknessMm
+            };
+        }
+
+        function getSalesLeadSummary() {
+            return [
+                salesLead.category && `product: ${salesLead.category}`,
+                salesLead.grade && `grade: ${salesLead.grade}`,
+                salesLead.gauge && `gauge: ${salesLead.gauge} gauge`,
+                salesLead.thicknessMm && `thickness: ${salesLead.thicknessMm} mm`,
+                salesLead.dimensions && `size: ${salesLead.dimensions}`,
+                salesLead.quantity && `quantity: ${salesLead.quantity}`,
+                salesLead.application && `application: ${salesLead.application}`
+            ].filter(Boolean).join("; ");
+        }
+
+        function getWhatsAppQuoteLink(message) {
+            const url = `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(message)}`;
+            return `<a href="${url}" target="_blank" rel="noopener noreferrer">WhatsApp पर exact quote भेजें</a>`;
         }
 
         function getLocalAssistantReply(message) {
             const text = message.toLowerCase().trim();
             updateSalesLead(text);
             const isPriceQuestion = containsAny(text, ["rate", "price", "cost", "how much", "कितना", "कितनी", "रेट", "भाव", "दाम", "कीमत"]);
+            const isWeightQuestion = containsAny(text, ["weight", "वजन", "कितने kg", "कितना kg", "कितनी kg", "calculate kg"]);
+            const hasFlatSizeAndThickness = (salesLead.category === "Sheet" || salesLead.category === "Plate") &&
+                salesLead.dimensions && salesLead.thicknessMm;
+            const requestsCostEstimate = isPriceQuestion && (
+                containsAny(text, ["estimate", "estimated", "calculate", "total", "अनुमान", "कुल"]) ||
+                hasFlatSizeAndThickness
+            );
 
             if (containsAny(text, ["merry christmas", "christmas wish", "क्रिसमस", "christmas"])) {
                 return getAIMerryChristmasGreeting();
@@ -1321,29 +1413,54 @@ ${question}`;
 
             const gaugeMatch = text.match(/\b(\d{1,2})\s*(?:(?:gauge|gage|ga|g)\b|गेज)/i);
             const mmMatch = text.match(/\b(\d+(?:\.\d+)?)\s*mm\b/i);
-            const commonSteelGaugeMm = {
-                10: 3.416, 11: 3.038, 12: 2.657, 13: 2.282, 14: 1.897,
-                15: 1.709, 16: 1.519, 17: 1.367, 18: 1.214, 19: 1.067,
-                20: 0.912, 21: 0.838, 22: 0.759, 23: 0.683, 24: 0.607,
-                25: 0.531, 26: 0.455, 27: 0.417, 28: 0.376, 29: 0.343, 30: 0.305
-            };
-
-            if (gaugeMatch) {
+            if (gaugeMatch && !isWeightQuestion && !requestsCostEstimate) {
                 const gauge = Number(gaugeMatch[1]);
-                const thickness = commonSteelGaugeMm[gauge];
+                const thickness = STAINLESS_SHEET_GAUGE_MM[gauge];
                 return thickness
-                    ? `${gauge} gauge लगभग ${thickness} mm होता है (common steel sheet gauge chart के अनुसार)। यह approximate conversion है—stainless/material और लागू gauge standard के अनुसार nominal thickness अलग हो सकती है। खरीदने से पहले mm thickness और tolerance supplier से confirm करें।`
-                    : `Gauge का mm में conversion material और standard पर निर्भर करता है। इस assistant के common steel sheet chart में gauge ${gauge} शामिल नहीं है। कृपया material (जैसे stainless या carbon steel) और लागू standard बताएं, या exact mm thickness confirm करें।`;
+                    ? `${gauge} gauge stainless sheet के nominal chart में लगभग ${thickness} mm है। यह approximate conversion है—standard/mill tolerance अलग हो सकती है। खरीदने से पहले actual mm thickness और tolerance confirm करें।`
+                    : `Gauge का mm conversion material और standard पर निर्भर करता है। उपलब्ध nominal stainless-sheet chart में gauge ${gauge} नहीं है; कृपया actual mm thickness या लागू standard बताएं।`;
             }
-            if (mmMatch && containsAny(text, ["gauge", "gage", "गेज"])) {
+            if (mmMatch && containsAny(text, ["gauge", "gage", "गेज"]) && !isWeightQuestion && !requestsCostEstimate) {
                 const requestedMm = Number(mmMatch[1]);
-                const nearestGauge = Object.entries(commonSteelGaugeMm)
+                const nearestGauge = Object.entries(STAINLESS_SHEET_GAUGE_MM)
                     .map(([gauge, thickness]) => ({ gauge, thickness, difference: Math.abs(thickness - requestedMm) }))
                     .sort((a, b) => a.difference - b.difference)[0];
-                if (nearestGauge.difference > 0.1) {
-                    return `${requestedMm} mm इस common steel sheet gauge chart की किसी thickness से पर्याप्त रूप से match नहीं करता। Gauge chart standard/material के अनुसार बदलता है; exact mm thickness और tolerance इस्तेमाल करें या material standard बताएं।`;
+                if (nearestGauge.difference > 0.15) {
+                    return `${requestedMm} mm इस nominal stainless sheet gauge chart की किसी thickness से पर्याप्त रूप से match नहीं करता। Gauge chart standard/material के अनुसार बदलता है; exact mm thickness और tolerance इस्तेमाल करें या material standard बताएं।`;
                 }
-                return `${requestedMm} mm लगभग ${nearestGauge.gauge} gauge के सबसे करीब है (common steel sheet gauge chart; chart value ${nearestGauge.thickness} mm)। यह exact conversion नहीं है—material और standard के अनुसार अंतर हो सकता है। Order से पहले required mm tolerance confirm करें।`;
+                return `${requestedMm} mm लगभग ${nearestGauge.gauge} gauge के सबसे करीब है (nominal stainless sheet chart; chart value ${nearestGauge.thickness} mm)। यह exact conversion नहीं है—material और standard के अनुसार अंतर हो सकता है। Order से पहले required mm tolerance confirm करें।`;
+            }
+
+            if (isWeightQuestion || requestsCostEstimate) {
+                if (salesLead.category !== "Sheet" && salesLead.category !== "Plate") {
+                    const summary = getSalesLeadSummary();
+                    const quoteLink = requestsCostEstimate ? ` ${getWhatsAppQuoteLink(`Please quote: ${summary || text}.`)}` : "";
+                    return `Flat sheet/plate weight estimate के लिए size × thickness चाहिए। अभी तक याद रखी requirement: ${summary || "कोई item specification नहीं मिली"}। Pipe, bar या coil के लिए profile, dimensions और standard भी बताएं.${quoteLink}`;
+                }
+
+                const estimate = getFlatStockWeightEstimate();
+                if (!estimate) {
+                    const summary = getSalesLeadSummary();
+                    const quoteLink = requestsCostEstimate ? ` ${getWhatsAppQuoteLink(`Please quote: ${summary || text}.`)}` : "";
+                    return `Weight निकालने के लिए length × width के साथ units (जैसे 4×8 ft) और thickness mm या gauge चाहिए।${summary ? ` अभी तक: ${summary}.` : ""} ये details भेजें; actual weight tolerance के कारण estimate से अलग हो सकता है।${quoteLink}`;
+                }
+
+                const weight = `${estimate.totalKg.toFixed(2)} kg`;
+                const perPiece = `${estimate.perPieceKg.toFixed(2)} kg`;
+                const product = salesLead.productId ? products.find(item => item.id === salesLead.productId) : null;
+                const gradeMatches = product && (
+                    !salesLead.grade ||
+                    product.grade.toUpperCase().includes(`GRADE ${salesLead.grade}`)
+                );
+                const hasVerifiedListPrice = product && product.price != null && gradeMatches;
+                const cost = requestsCostEstimate && hasVerifiedListPrice
+                    ? ` Indicative list amount: ${formatINR(estimate.totalKg * product.price)} (${formatINR(product.price)}/kg list rate${product.grade === "Grade to confirm" ? "; grade is not specified in this entry" : ""}; final quote/availability must be confirmed).`
+                    : "";
+                const quoteLink = requestsCostEstimate
+                    ? ` ${getWhatsAppQuoteLink(`Please confirm quote: ${getSalesLeadSummary()}; estimated weight ${weight}.`)}`
+                    : "";
+                const densityNote = " Theoretical estimate uses density 7,930 kg/m³: L(m) × W(m) × thickness(mm) × 7.93; actual weight varies with alloy and tolerances.";
+                return `${estimate.pieces > 1 ? `${estimate.pieces} pieces: ${perPiece} each, total ${weight}.` : `Estimated weight per sheet/plate: ${weight}.`}${densityNote}${cost}${quoteLink}`;
             }
 
             if (isPriceQuestion) {
@@ -1356,16 +1473,18 @@ ${question}`;
                         const brandNote = containsAny(text, ["jindal", "जिंदल", "sail", "rimjhim", "viraj", "posco", "brand", "make"])
                             ? " यह catalog rate किसी specific brand की पुष्टि नहीं करता।"
                             : "";
-                        return `${product.name} का supplied list rate ${formatINR(product.price)} per ${product.unit} है।${gradeNote}${brandNote} Final rate, exact specification और availability store से confirm करें।`;
+                        const quoteLink = getWhatsAppQuoteLink(`Please confirm quote: ${getSalesLeadSummary() || product.name}.`);
+                        return `${product.name} का supplied list rate ${formatINR(product.price)} per ${product.unit} है।${gradeNote}${brandNote} Final rate, exact specification और availability store से confirm करें। ${quoteLink}`;
                     }
                     if (product) {
-                        return `${product.name} quote-only है; catalog में rate नहीं दिया गया। Brand, exact size और quantity सहित 9250259811 पर current quote confirm करें।`;
+                        return `${product.name} quote-only है; catalog में rate नहीं दिया गया। ${getWhatsAppQuoteLink(`Please quote: ${getSalesLeadSummary() || product.name}.`)}`;
                     }
                 }
                 if (salesLead.category === "Coil" && salesLead.grade === "304") {
-                    return "Supplied list में Grade 304 coil के rates 1500H के लिए ₹236/kg और 1250H के लिए ₹230/kg हैं। ये brand-specific या guaranteed final rates नहीं हैं; width, thickness, availability और final quote confirm करें।";
+                    const quoteLink = getWhatsAppQuoteLink(`Please confirm quote: ${getSalesLeadSummary() || "304 stainless steel coil"}.`);
+                    return `Supplied list में Grade 304 coil के rates 1500H के लिए ₹236/kg और 1250H के लिए ₹230/kg हैं। ये brand-specific या guaranteed final rates नहीं हैं; width, thickness, availability और final quote confirm करें। ${quoteLink}`;
                 }
-                return "इस exact brand/grade/size का rate catalog से verify नहीं हो रहा है। कृपया product, grade, thickness, size और quantity बताएं या 9250259811 पर current quote confirm करें।";
+                return `इस exact brand/grade/size का rate catalog से verify नहीं हो रहा है। कृपया product, grade, thickness, size और quantity बताएं। ${getWhatsAppQuoteLink(`Please quote: ${getSalesLeadSummary() || text}.`)}`;
             }
 
             if (containsAny(text, ["posco", "outokumpu", "nippon", "acerinox", "thyssenkrupp", "baosteel", "sail", "rimjhim", "viraj", "shah alloys", "hisar", "brand", "brands", "जिंदल", "jindal"])) {
@@ -1550,16 +1669,16 @@ ${question}`;
             if (salesLead.productId) {
                 const product = products.find(item => item.id === salesLead.productId);
                 if (product.price == null) {
-                    return `${product.name} के लिए quote confirm करना होगा। Grade, size और quantity बताएं; store से rate check करने के लिए 9250259811 पर WhatsApp/call करें।`;
+                    return `${product.name} के लिए quote confirm करना होगा। मेरी notes: ${getSalesLeadSummary() || product.name}. ${getWhatsAppQuoteLink(`Please quote: ${getSalesLeadSummary() || product.name}.`)}`;
                 }
                 const gradeNote = product.grade === "Grade to confirm"
                     ? " इस list entry का grade specified नहीं है, इसे order से पहले confirm करें।"
                     : "";
-                return `Ji, ${product.name} एक relevant option हो सकता है। Supplied list rate ${formatINR(product.price)}/kg है।${gradeNote} Approx quantity और size क्या चाहिए?`;
+                return `Ji, ${product.name} एक relevant option हो सकता है। Supplied list rate ${formatINR(product.price)}/kg है।${gradeNote} मेरी notes: ${getSalesLeadSummary() || product.name}. ${getNextSalesQuestion()}`;
             }
 
             if (salesLead.category) {
-                return `Ji, ${salesLead.category.toLowerCase()} के लिए सही specification match कर लेते हैं ताकि गलत item या rate न बताऊँ। ${getNextSalesQuestion()}`;
+                return `Ji, ${salesLead.category.toLowerCase()} के लिए सही specification match कर लेते हैं ताकि गलत item या rate न बताऊँ। मेरी notes: ${getSalesLeadSummary()}. ${getNextSalesQuestion()}`;
             }
 
             if (salesLead.grade === "304") {
@@ -1580,7 +1699,7 @@ ${question}`;
                 return `Grade ${salesLead.grade} noted. इस grade में sheet, coil, pipe, rod या angle में से क्या चाहिए? ${getNextSalesQuestion()}`;
             }
 
-            return "Ji, मैं आपकी requirement समझकर सही material और list rate बताने में मदद करूँगा। Product, grade और approximate quantity बताएं। Final rate/availability के लिए 9250259811 पर WhatsApp या call भी कर सकते हैं।";
+            return `Ji, मैं आपकी requirement समझकर सही material और list rate बताने में मदद करूँगा।${getSalesLeadSummary() ? ` मेरी notes: ${getSalesLeadSummary()}.` : ""} Product, grade, size और approximate quantity बताएं। Final rate/availability के लिए ${getWhatsAppQuoteLink(getSalesLeadSummary() || "Please share product and size for quote.")}.`;
         }
         // Initial Render
         renderProducts();
