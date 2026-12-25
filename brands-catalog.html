@@ -21,6 +21,8 @@
     .specs strong { color: #111; }
     .wa-btn { display: block; text-align: center; background: #ffd814; border: 1px solid #fcd200; color: #0f1111; padding: 9px; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 13px; }
     .wa-btn:hover { background: #f7ca00; }
+    .wa-actions { display: flex; gap: 8px; }
+    .wa-actions .wa-btn { flex: 1; }
   </style>
 </head>
 <body>
@@ -174,9 +176,14 @@
           <h3>${item.title}</h3>
           <div class="specs">${item.specs}</div>
         </div>
-        <a class="wa-btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/919250259811?text=${encodeURIComponent('Namaste Bablu ji, mujhe ' + item.brand + ' (' + item.title + ') ka live rate aur stock janna hai.')}">
-          Live Rate & Order (WhatsApp)
-        </a>
+        <div class="wa-actions">
+          <a class="wa-btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/919250259811?text=${encodeURIComponent('Namaste Bablu ji, mujhe ' + item.brand + ' (' + item.title + ') ka live rate aur stock janna hai.')}">
+            WhatsApp 9250259811
+          </a>
+          <a class="wa-btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/917982168227?text=${encodeURIComponent('Namaste Bablu ji, mujhe ' + item.brand + ' (' + item.title + ') ka live rate aur stock janna hai.')}">
+            WhatsApp 7982168227
+          </a>
+        </div>
       </div>
     `).join('');
   }
